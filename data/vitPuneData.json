@@ -1,0 +1,2064 @@
+{
+"college_info": {
+  "name": "Vishwakarma Institute of Technology (VIT Pune)",
+  "short_name": "VIT Pune",
+  "code": "VITPUNE",
+  "established_year": 1983,
+  "type": "Autonomous Engineering Institute",
+  "affiliated_to": "Savitribai Phule Pune University (SPPU)",
+  "accreditations": [
+    "NBA Accredited Programs",
+    "NAAC A Grade"
+  ],
+  "location": {
+    "address": "666, Upper Indira Nagar, Bibwewadi, Pune, Maharashtra 411037",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "postal_code": "411037",
+    "coordinates": {
+      "lat": 18.4832,
+      "lon": 73.8646
+    }
+  },
+  "contact": {
+    "main_phone": "+91-20-24202188",
+    "general_email": "info@vit.edu",
+    "placement_email": "placement@vit.edu",
+    "admissions_email": "admissions@vit.edu",
+    "website": "https://www.vit.edu"
+  },
+  "vision": "To contribute to society through excellence in technical education and research.",
+  "mission": [
+    "Deliver high-quality education in engineering and allied fields.",
+    "Promote research, innovation and entrepreneurship.",
+    "Cultivate ethical and socially responsible engineers."
+  ],
+  "campus_size_acres": 17,
+  "student_strength_total": 6500,
+  "faculty_strength_total": 420
+},
+"administration": {
+  "principal": {
+    "name": "Dr. Sachin Vernekar",
+    "email": "principal@vit.edu",
+    "phone": "+91-20-24202199"
+  },
+  "vice_principals": [
+    {
+      "name": "Dr. Vrushali Patil",
+      "role": "Vice Principal - Academics",
+      "email": "vp.academics@vit.edu"
+    },
+    {
+      "name": "Dr. Rohit More",
+      "role": "Vice Principal - Administration",
+      "email": "vp.admin@vit.edu"
+    }
+  ],
+  "deans": [
+    {
+      "name": "Dr. Santosh Pande",
+      "role": "Dean Academics",
+      "email": "dean.academics@vit.edu"
+    },
+    {
+      "name": "Dr. Jayashree Kadam",
+      "role": "Dean Research",
+      "email": "dean.research@vit.edu"
+    },
+    {
+      "name": "Dr. Amol Deshpande",
+      "role": "Dean Student Affairs",
+      "email": "dean.students@vit.edu"
+    }
+  ],
+  "committees": {
+    "anti_ragging": {
+      "chair": "Dr. Neeta Mehta",
+      "helpline": "+91-1800-233-1234"
+    },
+    "women_grievance": {
+      "chair": "Dr. Smita Phadnis",
+      "email": "icc@vit.edu"
+    },
+    "disciplinary": {
+      "chair": "Dr. Sameer Kulkarni"
+    }
+  }
+},
+"sections": [
+  {
+    "id": "admissions",
+    "title": "Admissions"
+  },
+  {
+    "id": "branches",
+    "title": "Branches"
+  },
+  {
+    "id": "placements",
+    "title": "Placements"
+  },
+  {
+    "id": "faculty",
+    "title": "Faculty"
+  },
+  {
+    "id": "students",
+    "title": "Students"
+  },
+  {
+    "id": "hostels",
+    "title": "Hostels"
+  },
+  {
+    "id": "infrastructure",
+    "title": "Infrastructure"
+  },
+  {
+    "id": "events",
+    "title": "Events & Fests"
+  },
+  {
+    "id": "research",
+    "title": "Research & Projects"
+  },
+  {
+    "id": "alumni",
+    "title": "Alumni"
+  },
+  {
+    "id": "tpo",
+    "title": "TPO"
+  },
+  {
+    "id": "faq",
+    "title": "FAQs"
+  },
+  {
+    "id": "notices",
+    "title": "Notices"
+  }
+],
+"departments": [
+  {
+    "dept_id": "CSE",
+    "name": "Computer Science & Engineering",
+    "hod": "Dr. Rohit Shinde",
+    "faculty_count": 48,
+    "description": "Core CS department covering software, systems, AI."
+  },
+  {
+    "dept_id": "AI_DS",
+    "name": "Artificial Intelligence & Data Science",
+    "hod": "Dr. Anjali Kumar",
+    "faculty_count": 26,
+    "description": "AI, ML, Data Science specialization."
+  },
+  {
+    "dept_id": "IT",
+    "name": "Information Technology",
+    "hod": "Dr. Sandeep More",
+    "faculty_count": 20,
+    "description": "IT systems, web, mobile, cloud."
+  },
+  {
+    "dept_id": "ECE",
+    "name": "Electronics & Communication",
+    "hod": "Dr. Meera Patil",
+    "faculty_count": 34,
+    "description": "Electronics, communications, VLSI."
+  },
+  {
+    "dept_id": "ME",
+    "name": "Mechanical Engineering",
+    "hod": "Dr. Nikhil Kulkarni",
+    "faculty_count": 30,
+    "description": "Design, manufacturing, robotics."
+  },
+  {
+    "dept_id": "CE",
+    "name": "Civil Engineering",
+    "hod": "Dr. Parag Desai",
+    "faculty_count": 18,
+    "description": "Structural, transportation, environmental."
+  },
+  {
+    "dept_id": "EE",
+    "name": "Electrical Engineering",
+    "hod": "Dr. Sunita Bhosle",
+    "faculty_count": 16,
+    "description": "Power systems and control."
+  },
+  {
+    "dept_id": "CH",
+    "name": "Chemical Engineering",
+    "hod": "Dr. Prakash Rao",
+    "faculty_count": 10,
+    "description": "Process design and chemical systems."
+  },
+  {
+    "dept_id": "Prod",
+    "name": "Production Engineering",
+    "hod": "Dr. Avinash Sathe",
+    "faculty_count": 12,
+    "description": "Manufacturing systems."
+  },
+  {
+    "dept_id": "INSTR",
+    "name": "Instrumentation",
+    "hod": "Dr. Snehal Patil",
+    "faculty_count": 8,
+    "description": "Measurement and control."
+  },
+  {
+    "dept_id": "MCA",
+    "name": "MCA",
+    "hod": "Dr. Rupali More",
+    "faculty_count": 14,
+    "description": "Computer Applications."
+  },
+  {
+    "dept_id": "FirstYear",
+    "name": "First Year Engineering",
+    "hod": "Dr. S. K. Joshi",
+    "faculty_count": 22,
+    "description": "Basic sciences and maths."
+  },
+  {
+    "dept_id": "Robotics",
+    "name": "Robotics & Automation",
+    "hod": "Dr. Rahul Patankar",
+    "faculty_count": 10,
+    "description": "Robotics, control and automation."
+  },
+  {
+    "dept_id": "Applied",
+    "name": "Applied Sciences & Humanities",
+    "hod": "Dr. Meena Joshi",
+    "faculty_count": 20,
+    "description": "Physics, chemistry, math, soft skills."
+  },
+  {
+    "dept_id": "MBA",
+    "name": "MBA (Management Studies)",
+    "hod": "Dr. Priya Nair",
+    "faculty_count": 12,
+    "description": "Management and business studies."
+  }
+],
+"courses": [
+  {
+    "course_code": "BTECH-CSE-1",
+    "title": "B.Tech Computer Science & Engineering",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 180,
+    "department": "CSE"
+  },
+  {
+    "course_code": "BTECH-AIDS-1",
+    "title": "B.Tech Artificial Intelligence & Data Science",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 60,
+    "department": "AI_DS"
+  },
+  {
+    "course_code": "BTECH-IT-1",
+    "title": "B.Tech Information Technology",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 120,
+    "department": "IT"
+  },
+  {
+    "course_code": "BTECH-ECE-1",
+    "title": "B.Tech Electronics & Communication",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 120,
+    "department": "ECE"
+  },
+  {
+    "course_code": "BTECH-ME-1",
+    "title": "B.Tech Mechanical Engineering",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 120,
+    "department": "ME"
+  },
+  {
+    "course_code": "BTECH-CE-1",
+    "title": "B.Tech Civil Engineering",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 60,
+    "department": "CE"
+  },
+  {
+    "course_code": "BTECH-EE-1",
+    "title": "B.Tech Electrical Engineering",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 60,
+    "department": "EE"
+  },
+  {
+    "course_code": "BTECH-CH-1",
+    "title": "B.Tech Chemical Engineering",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 30,
+    "department": "CH"
+  },
+  {
+    "course_code": "BTECH-PROD-1",
+    "title": "B.Tech Production Engineering",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 30,
+    "department": "Prod"
+  },
+  {
+    "course_code": "MCA-1",
+    "title": "MCA",
+    "degree": "MCA",
+    "duration_years": 2,
+    "intake": 60,
+    "department": "MCA"
+  },
+  {
+    "course_code": "MBA-1",
+    "title": "MBA",
+    "degree": "MBA",
+    "duration_years": 2,
+    "intake": 60,
+    "department": "MBA"
+  },
+  {
+    "course_code": "PhD-CSE",
+    "title": "PhD Computer Science",
+    "degree": "PhD",
+    "duration_years": "3-5",
+    "intake": 12,
+    "department": "CSE"
+  },
+  {
+    "course_code": "MTECH-CSE-1",
+    "title": "M.Tech Computer Science",
+    "degree": "M.Tech",
+    "duration_years": 2,
+    "intake": 24,
+    "department": "CSE"
+  },
+  {
+    "course_code": "BTECH-ROBO-1",
+    "title": "B.Tech Robotics & Automation",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 30,
+    "department": "Robotics"
+  },
+  {
+    "course_code": "CERT-AI",
+    "title": "Certificate in AI & ML",
+    "degree": "Certificate",
+    "duration_months": 6,
+    "intake": 50,
+    "department": "AI_DS"
+  },
+  {
+    "course_code": "UG-FIRST-YEAR",
+    "title": "First Year Common Course",
+    "degree": "Diploma",
+    "duration_years": 1,
+    "intake": null,
+    "department": "FirstYear"
+  },
+  {
+    "course_code": "BTECH-INT-1",
+    "title": "B.Tech Instrumentation",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 30,
+    "department": "INSTR"
+  },
+  {
+    "course_code": "MTECH-ROBO",
+    "title": "M.Tech Robotics",
+    "degree": "M.Tech",
+    "duration_years": 2,
+    "intake": 18,
+    "department": "Robotics"
+  },
+  {
+    "course_code": "MTECH-ECE-1",
+    "title": "M.Tech VLSI & Embedded Systems",
+    "degree": "M.Tech",
+    "duration_years": 2,
+    "intake": 24,
+    "department": "ECE"
+  },
+  {
+    "course_code": "BTECH-SUST-1",
+    "title": "B.Tech Renewable Energy & Sustainability (Elective)",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 30,
+    "department": "EE"
+  },
+  {
+    "course_code": "DIP-CADCAM",
+    "title": "Diploma CAD/CAM",
+    "degree": "Diploma",
+    "duration_years": 1,
+    "intake": 40,
+    "department": "ME"
+  },
+  {
+    "course_code": "MTECH-DS",
+    "title": "M.Tech Data Science",
+    "degree": "M.Tech",
+    "duration_years": 2,
+    "intake": 24,
+    "department": "AI_DS"
+  },
+  {
+    "course_code": "BTECH-AIRO-1",
+    "title": "B.Tech Artificial Intelligence & Robotics",
+    "degree": "B.Tech",
+    "duration_years": 4,
+    "intake": 30,
+    "department": "Robotics"
+  },
+  {
+    "course_code": "PROFDEV-1",
+    "title": "Professional Development & Soft Skills",
+    "degree": "Certificate",
+    "duration_months": 3,
+    "intake": 200,
+    "department": "Applied"
+  }
+],
+"faculty": [
+  {
+    "id": "F0001",
+    "name": "Dr. Anjali Sharma",
+    "department": "CSE",
+    "designation": "Professor",
+    "qualification": "PhD (Distributed Systems)",
+    "email": "anjali.sharma@vit.edu",
+    "experience_years": 18,
+    "research_interests": [
+      "Distributed Systems",
+      "Cloud"
+    ],
+    "publications": 40
+  },
+  {
+    "id": "F0002",
+    "name": "Dr. Arun Joshi",
+    "department": "AI_DS",
+    "designation": "Associate Professor",
+    "qualification": "PhD (Machine Learning)",
+    "email": "arun.joshi@vit.edu",
+    "experience_years": 15,
+    "research_interests": [
+      "Deep Learning",
+      "NLP"
+    ],
+    "publications": 32
+  },
+  {
+    "id": "F0003",
+    "name": "Prof. Sneha Patil",
+    "department": "CSE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (CS)",
+    "email": "sneha.patil@vit.edu",
+    "experience_years": 9,
+    "research_interests": [
+      "Algorithms",
+      "Cloud Computing"
+    ],
+    "publications": 12
+  },
+  {
+    "id": "F0004",
+    "name": "Dr. Vikram Deshmukh",
+    "department": "ECE",
+    "designation": "Associate Professor",
+    "qualification": "PhD (Electronics)",
+    "email": "vikram.deshmukh@vit.edu",
+    "experience_years": 14,
+    "research_interests": [
+      "Signal Processing",
+      "Embedded Systems"
+    ],
+    "publications": 28
+  },
+  {
+    "id": "F0005",
+    "name": "Dr. Meera Patil",
+    "department": "ECE",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (VLSI)",
+    "email": "meera.patil@vit.edu",
+    "experience_years": 20,
+    "research_interests": [
+      "VLSI",
+      "Microelectronics"
+    ],
+    "publications": 55
+  },
+  {
+    "id": "F0006",
+    "name": "Dr. Rohit Shinde",
+    "department": "CSE",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (AI)",
+    "email": "rohit.shinde@vit.edu",
+    "experience_years": 22,
+    "research_interests": [
+      "AI Systems",
+      "Robotics"
+    ],
+    "publications": 68
+  },
+  {
+    "id": "F0007",
+    "name": "Dr. Nikhil Kulkarni",
+    "department": "ME",
+    "designation": "Professor",
+    "qualification": "PhD (Design Engineering)",
+    "email": "nikhil.kulkarni@vit.edu",
+    "experience_years": 16,
+    "research_interests": [
+      "CAD/CAM",
+      "Robotics"
+    ],
+    "publications": 30
+  },
+  {
+    "id": "F0008",
+    "name": "Dr. Parag Desai",
+    "department": "CE",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (Structural Engineering)",
+    "email": "parag.desai@vit.edu",
+    "experience_years": 24,
+    "research_interests": [
+      "Structural Analysis",
+      "RC Design"
+    ],
+    "publications": 42
+  },
+  {
+    "id": "F0009",
+    "name": "Dr. Sunita Bhosle",
+    "department": "EE",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (Power Systems)",
+    "email": "sunita.bhosle@vit.edu",
+    "experience_years": 20,
+    "research_interests": [
+      "Smart Grid",
+      "Renewables"
+    ],
+    "publications": 36
+  },
+  {
+    "id": "F0010",
+    "name": "Dr. Sandeep More",
+    "department": "IT",
+    "designation": "Associate Professor & HOD",
+    "qualification": "PhD (Networks)",
+    "email": "sandeep.more@vit.edu",
+    "experience_years": 17,
+    "research_interests": [
+      "Network Security",
+      "IoT"
+    ],
+    "publications": 25
+  },
+  {
+    "id": "F0011",
+    "name": "Prof. Rupali More",
+    "department": "MCA",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (Computer Applications)",
+    "email": "rupali.more@vit.edu",
+    "experience_years": 18,
+    "research_interests": [
+      "Software Engineering"
+    ],
+    "publications": 29
+  },
+  {
+    "id": "F0012",
+    "name": "Dr. Priya Nair",
+    "department": "MBA",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (Management)",
+    "email": "priya.nair@vit.edu",
+    "experience_years": 21,
+    "research_interests": [
+      "HR",
+      "Operations"
+    ],
+    "publications": 31
+  },
+  {
+    "id": "F0013",
+    "name": "Dr. Rahul Patankar",
+    "department": "Robotics",
+    "designation": "Associate Professor & HOD",
+    "qualification": "PhD (Robotics)",
+    "email": "rahul.patankar@vit.edu",
+    "experience_years": 16,
+    "research_interests": [
+      "Control Systems",
+      "Robot Perception"
+    ],
+    "publications": 22
+  },
+  {
+    "id": "F0014",
+    "name": "Dr. Meena Joshi",
+    "department": "Applied",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (Physics)",
+    "email": "meena.joshi@vit.edu",
+    "experience_years": 19,
+    "research_interests": [
+      "Material Science"
+    ],
+    "publications": 27
+  },
+  {
+    "id": "F0015",
+    "name": "Dr. Santosh Pande",
+    "department": "Administration",
+    "designation": "Dean Academics",
+    "qualification": "PhD (Education)",
+    "email": "santosh.pande@vit.edu",
+    "experience_years": 25,
+    "research_interests": [
+      "Pedagogy"
+    ],
+    "publications": 12
+  },
+  {
+    "id": "F0016",
+    "name": "Dr. Jayashree Kadam",
+    "department": "Research",
+    "designation": "Dean Research",
+    "qualification": "PhD (AI)",
+    "email": "jayashree.kadam@vit.edu",
+    "experience_years": 20,
+    "research_interests": [
+      "AI for Healthcare"
+    ],
+    "publications": 45
+  },
+  {
+    "id": "F0017",
+    "name": "Prof. Kunal Deshpande",
+    "department": "CSE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (CS)",
+    "email": "kunal.deshpande@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "NLP"
+    ],
+    "publications": 8
+  },
+  {
+    "id": "F0018",
+    "name": "Prof. Mitali Rao",
+    "department": "AI_DS",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (DS)",
+    "email": "mitali.rao@vit.edu",
+    "experience_years": 7,
+    "research_interests": [
+      "Computer Vision"
+    ],
+    "publications": 10
+  },
+  {
+    "id": "F0019",
+    "name": "Prof. Saurabh Gupta",
+    "department": "IT",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (IT)",
+    "email": "saurabh.gupta@vit.edu",
+    "experience_years": 5,
+    "research_interests": [
+      "Web Technologies"
+    ],
+    "publications": 5
+  },
+  {
+    "id": "F0020",
+    "name": "Prof. Rohini Kale",
+    "department": "ECE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (VLSI)",
+    "email": "rohini.kale@vit.edu",
+    "experience_years": 8,
+    "research_interests": [
+      "Analog Design"
+    ],
+    "publications": 7
+  },
+  {
+    "id": "F0021",
+    "name": "Dr. Avinash Sathe",
+    "department": "Prod",
+    "designation": "Associate Professor",
+    "qualification": "PhD (Production)",
+    "email": "avinash.sathe@vit.edu",
+    "experience_years": 12,
+    "research_interests": [
+      "Lean Manufacturing"
+    ],
+    "publications": 15
+  },
+  {
+    "id": "F0022",
+    "name": "Prof. Deepa Kulkarni",
+    "department": "CE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Civil)",
+    "email": "deepa.kulkarni@vit.edu",
+    "experience_years": 7,
+    "research_interests": [
+      "Geotech"
+    ],
+    "publications": 6
+  },
+  {
+    "id": "F0023",
+    "name": "Dr. Prakash Rao",
+    "department": "CH",
+    "designation": "Professor",
+    "qualification": "PhD (Chemical)",
+    "email": "prakash.rao@vit.edu",
+    "experience_years": 21,
+    "research_interests": [
+      "Process Engineering"
+    ],
+    "publications": 33
+  },
+  {
+    "id": "F0024",
+    "name": "Prof. Sunil More",
+    "department": "EE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Power)",
+    "email": "sunil.more@vit.edu",
+    "experience_years": 9,
+    "research_interests": [
+      "Power Electronics"
+    ],
+    "publications": 9
+  },
+  {
+    "id": "F0025",
+    "name": "Prof. Tanuja Mahajan",
+    "department": "MCA",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (IT)",
+    "email": "tanuja.mahajan@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "DBMS"
+    ],
+    "publications": 4
+  },
+  {
+    "id": "F0026",
+    "name": "Dr. S. K. Joshi",
+    "department": "FirstYear",
+    "designation": "Professor & HOD",
+    "qualification": "PhD (Mathematics)",
+    "email": "sk.joshi@vit.edu",
+    "experience_years": 26,
+    "research_interests": [
+      "Applied Mathematics"
+    ],
+    "publications": 22
+  },
+  {
+    "id": "F0027",
+    "name": "Prof. Nilesh Ghatge",
+    "department": "Robotics",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Robotics)",
+    "email": "nilesh.ghatge@vit.edu",
+    "experience_years": 7,
+    "research_interests": [
+      "Robot Kinematics"
+    ],
+    "publications": 6
+  },
+  {
+    "id": "F0028",
+    "name": "Prof. Kiran Bhosale",
+    "department": "Applied",
+    "designation": "Assistant Professor",
+    "qualification": "M.Sc (Physics)",
+    "email": "kiran.bhosale@vit.edu",
+    "experience_years": 5,
+    "research_interests": [
+      "Material Science"
+    ],
+    "publications": 3
+  },
+  {
+    "id": "F0029",
+    "name": "Prof. Rajesh Pawar",
+    "department": "CSE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (AI)",
+    "email": "rajesh.pawar@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Reinforcement Learning"
+    ],
+    "publications": 6
+  },
+  {
+    "id": "F0030",
+    "name": "Prof. Priya Bendre",
+    "department": "AI_DS",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Data Science)",
+    "email": "priya.bendre@vit.edu",
+    "experience_years": 5,
+    "research_interests": [
+      "NLP",
+      "Hinglish NLP"
+    ],
+    "publications": 7
+  },
+  {
+    "id": "F0031",
+    "name": "Prof. Aniket Sharma",
+    "department": "CSE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (CS)",
+    "email": "aniket.sharma@vit.edu",
+    "experience_years": 4,
+    "research_interests": [
+      "Algorithms"
+    ],
+    "publications": 2
+  },
+  {
+    "id": "F0032",
+    "name": "Prof. Snehal Borkar",
+    "department": "ECE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Comm)",
+    "email": "snehal.borkar@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Wireless Communication"
+    ],
+    "publications": 5
+  },
+  {
+    "id": "F0033",
+    "name": "Prof. Aman Kulkarni",
+    "department": "ME",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Design)",
+    "email": "aman.kulkarni@vit.edu",
+    "experience_years": 5,
+    "research_interests": [
+      "Robotics Design"
+    ],
+    "publications": 3
+  },
+  {
+    "id": "F0034",
+    "name": "Prof. Sunetra Dighe",
+    "department": "CE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Struct)",
+    "email": "sunetra.dighe@vit.edu",
+    "experience_years": 8,
+    "research_interests": [
+      "Structural Health Monitoring"
+    ],
+    "publications": 9
+  },
+  {
+    "id": "F0035",
+    "name": "Prof. Mayur Joshi",
+    "department": "IT",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (IT)",
+    "email": "mayur.joshi@vit.edu",
+    "experience_years": 7,
+    "research_interests": [
+      "Full Stack Dev"
+    ],
+    "publications": 4
+  },
+  {
+    "id": "F0036",
+    "name": "Prof. Rachana Deshpande",
+    "department": "MCA",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (CS)",
+    "email": "rachana.deshpande@vit.edu",
+    "experience_years": 9,
+    "research_interests": [
+      "Software Testing"
+    ],
+    "publications": 6
+  },
+  {
+    "id": "F0037",
+    "name": "Dr. Kiran Joshi",
+    "department": "Research",
+    "designation": "Research Associate",
+    "qualification": "PhD (AI)",
+    "email": "kiran.joshi@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Healthcare AI"
+    ],
+    "publications": 10
+  },
+  {
+    "id": "F0038",
+    "name": "Prof. Leena Patil",
+    "department": "Applied",
+    "designation": "Assistant Professor",
+    "qualification": "M.Sc (Chemistry)",
+    "email": "leena.patil@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Polymer Science"
+    ],
+    "publications": 5
+  },
+  {
+    "id": "F0039",
+    "name": "Prof. Harshad More",
+    "department": "EE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Power)",
+    "email": "harshad.more@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Power Systems"
+    ],
+    "publications": 4
+  },
+  {
+    "id": "F0040",
+    "name": "Prof. Nisha Kamble",
+    "department": "FirstYear",
+    "designation": "Assistant Professor",
+    "qualification": "M.Sc (Math)",
+    "email": "nisha.kamble@vit.edu",
+    "experience_years": 7,
+    "research_interests": [
+      "Mathematics Education"
+    ],
+    "publications": 6
+  },
+  {
+    "id": "F0041",
+    "name": "Prof. Lokesh Patwardhan",
+    "department": "CSE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Security)",
+    "email": "lokesh.patwardhan@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Cybersecurity"
+    ],
+    "publications": 5
+  },
+  {
+    "id": "F0042",
+    "name": "Prof. Rutuja Kale",
+    "department": "AI_DS",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (ML)",
+    "email": "rutuja.kale@vit.edu",
+    "experience_years": 4,
+    "research_interests": [
+      "Computer Vision"
+    ],
+    "publications": 3
+  },
+  {
+    "id": "F0043",
+    "name": "Prof. Sandeep Khot",
+    "department": "Robotics",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Control)",
+    "email": "sandeep.khot@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Control Systems"
+    ],
+    "publications": 7
+  },
+  {
+    "id": "F0044",
+    "name": "Prof. Bhavna Rao",
+    "department": "ECE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Comm)",
+    "email": "bhavna.rao@vit.edu",
+    "experience_years": 5,
+    "research_interests": [
+      "Signal Processing"
+    ],
+    "publications": 3
+  },
+  {
+    "id": "F0045",
+    "name": "Dr. Anupam Singh",
+    "department": "ME",
+    "designation": "Associate Professor",
+    "qualification": "PhD (Thermal)",
+    "email": "anupam.singh@vit.edu",
+    "experience_years": 14,
+    "research_interests": [
+      "Heat Transfer"
+    ],
+    "publications": 18
+  },
+  {
+    "id": "F0046",
+    "name": "Prof. Shweta Kulkarni",
+    "department": "CE",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Transport)",
+    "email": "shweta.kulkarni@vit.edu",
+    "experience_years": 7,
+    "research_interests": [
+      "Transportation Engineering"
+    ],
+    "publications": 4
+  },
+  {
+    "id": "F0047",
+    "name": "Prof. Rohit Pawar",
+    "department": "CH",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Chemical)",
+    "email": "rohit.pawar@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Chemical Processes"
+    ],
+    "publications": 3
+  },
+  {
+    "id": "F0048",
+    "name": "Prof. Pooja Naik",
+    "department": "Prod",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Production)",
+    "email": "pooja.naik@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Quality Engineering"
+    ],
+    "publications": 3
+  },
+  {
+    "id": "F0049",
+    "name": "Prof. Ajay Kulkarni",
+    "department": "INSTR",
+    "designation": "Assistant Professor",
+    "qualification": "M.Tech (Instrumentation)",
+    "email": "ajay.kulkarni@vit.edu",
+    "experience_years": 6,
+    "research_interests": [
+      "Sensors"
+    ],
+    "publications": 2
+  },
+  {
+    "id": "F0050",
+    "name": "Prof. Rekha Patil",
+    "department": "Applied",
+    "designation": "Assistant Professor",
+    "qualification": "M.Sc (Chemistry)",
+    "email": "rekha.patil@vit.edu",
+    "experience_years": 8,
+    "research_interests": [
+      "Environmental Chemistry"
+    ],
+    "publications": 5
+  }
+],
+"students": [
+  {
+    "student_id": "CSE24_001",
+    "name": "Rahul More",
+    "branch": "CSE",
+    "year": 2,
+    "email": "cse24001@vit.edu",
+    "hosteller": true,
+    "cgpa": 8.6,
+    "placements": {
+      "offers": []
+    }
+  },
+  {
+    "student_id": "CSE24_002",
+    "name": "Aishwarya Patil",
+    "branch": "CSE",
+    "year": 2,
+    "email": "cse24002@vit.edu",
+    "hosteller": false,
+    "cgpa": 9.0,
+    "placements": {
+      "offers": [
+        {
+          "company": "TCS",
+          "package_lpa": 5.0
+        }
+      ]
+    }
+  },
+  {
+    "student_id": "AIDS23_010",
+    "name": "Rohan Deshmukh",
+    "branch": "AI_DS",
+    "year": 3,
+    "email": "aids23010@vit.edu",
+    "hosteller": true,
+    "cgpa": 8.2,
+    "placements": {
+      "offers": [
+        {
+          "company": "Amazon",
+          "package_lpa": 27.0
+        }
+      ]
+    }
+  },
+  {
+    "student_id": "ECE22_045",
+    "name": "Priyanka Sharma",
+    "branch": "ECE",
+    "year": 4,
+    "email": "ece22045@vit.edu",
+    "hosteller": false,
+    "cgpa": 7.9,
+    "placements": {
+      "offers": [
+        {
+          "company": "Tata Elxsi",
+          "package_lpa": 10.5
+        },
+        {
+          "company": "Infosys",
+          "package_lpa": 6.0
+        }
+      ]
+    }
+  },
+  {
+    "student_id": "ME23_050",
+    "name": "Vikram Patre",
+    "branch": "ME",
+    "year": 3,
+    "email": "me23050@vit.edu",
+    "hosteller": true,
+    "cgpa": 7.4,
+    "placements": {
+      "offers": []
+    }
+  },
+  {
+    "student_id": "IT24_020",
+    "name": "Sneha Kulkar",
+    "branch": "IT",
+    "year": 2,
+    "email": "it24020@vit.edu",
+    "hosteller": false,
+    "cgpa": 8.1,
+    "placements": {
+      "offers": []
+    }
+  },
+  {
+    "student_id": "CE24_011",
+    "name": "Aditya More",
+    "branch": "CE",
+    "year": 2,
+    "email": "ce24011@vit.edu",
+    "hosteller": true,
+    "cgpa": 8.0,
+    "placements": {
+      "offers": []
+    }
+  },
+  {
+    "student_id": "EE22_018",
+    "name": "Manisha Ghodke",
+    "branch": "EE",
+    "year": 4,
+    "email": "ee22018@vit.edu",
+    "hosteller": true,
+    "cgpa": 8.3,
+    "placements": {
+      "offers": [
+        {
+          "company": "Siemens",
+          "package_lpa": 12.5
+        }
+      ]
+    }
+  },
+  {
+    "student_id": "AIDS24_033",
+    "name": "Ketan Shah",
+    "branch": "AI_DS",
+    "year": 2,
+    "email": "aids24033@vit.edu",
+    "hosteller": false,
+    "cgpa": 8.9,
+    "placements": {
+      "offers": []
+    }
+  },
+  {
+    "student_id": "CSE24_012",
+    "name": "Mira Joshi",
+    "branch": "CSE",
+    "year": 2,
+    "email": "cse24012@vit.edu",
+    "hosteller": true,
+    "cgpa": 9.2,
+    "placements": {
+      "offers": [
+        {
+          "company": "Google",
+          "package_lpa": 30.0
+        }
+      ]
+    }
+  }
+  
+],
+"hostels": [
+  {
+    "hostel_id": "H-Boys-A",
+    "name": "Boys Hostel - Block A",
+    "capacity": 600,
+    "rooms": [
+      "3-seater",
+      "2-seater"
+    ],
+    "warden": "Mr. Suresh Deshmukh",
+    "mess": "Mess A",
+    "amenities": [
+      "WiFi",
+      "Laundry",
+      "Study Room"
+    ]
+  },
+  {
+    "hostel_id": "H-Girls-A",
+    "name": "Girls Hostel - Block A",
+    "capacity": 400,
+    "rooms": [
+      "2-seater",
+      "1-seater"
+    ],
+    "warden": "Ms. Rekha Shinde",
+    "mess": "Mess B",
+    "amenities": [
+      "WiFi",
+      "Security",
+      "Common Room"
+    ]
+  }
+],
+"placements": {
+  "overall": {
+    "year": 2024,
+    "total_students_eligible": 1800,
+    "total_placed": 1580,
+    "placement_rate_percent": 87.8,
+    "highest_package_lpa": 52.0,
+    "average_package_lpa": 11.1,
+    "median_package_lpa": 9.0
+  },
+  "branch_stats": {
+    "CSE": {
+      "eligible": 180,
+      "placed": 174,
+      "highest_lpa": 52.0,
+      "average_lpa": 15.3,
+      "median_lpa": 12.0
+    },
+    "AI_DS": {
+      "eligible": 60,
+      "placed": 57,
+      "highest_lpa": 32.0,
+      "average_lpa": 12.6,
+      "median_lpa": 11.0
+    },
+    "ECE": {
+      "eligible": 120,
+      "placed": 102,
+      "highest_lpa": 20.5,
+      "average_lpa": 8.5
+    }
+  },
+  "company_history": [
+    {
+      "company_id": "CMP001",
+      "name": "Google",
+      "industry": "Technology",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "SWE",
+        "Applied Scientist"
+      ],
+      "packages_lpa": [
+        30,
+        35,
+        52
+      ],
+      "total_hires_3yr": 34
+    },
+    {
+      "company_id": "CMP002",
+      "name": "Amazon",
+      "industry": "Technology",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "SDE",
+        "Research Scientist"
+      ],
+      "packages_lpa": [
+        18,
+        27,
+        38
+      ],
+      "total_hires_3yr": 26
+    },
+    {
+      "company_id": "CMP003",
+      "name": "Microsoft",
+      "industry": "Technology",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "SDE",
+        "Cloud Engineer"
+      ],
+      "packages_lpa": [
+        22,
+        28,
+        40
+      ],
+      "total_hires_3yr": 18
+    },
+    {
+      "company_id": "CMP004",
+      "name": "TCS",
+      "industry": "IT Services",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "Software Engineer"
+      ],
+      "packages_lpa": [
+        3.5,
+        4.5,
+        5.5
+      ],
+      "total_hires_3yr": 220
+    },
+    {
+      "company_id": "CMP005",
+      "name": "Infosys",
+      "industry": "IT Services",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "Associate"
+      ],
+      "packages_lpa": [
+        3.5,
+        4.0
+      ],
+      "total_hires_3yr": 180
+    },
+    {
+      "company_id": "CMP006",
+      "name": "Capgemini",
+      "industry": "IT Services",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "Developer"
+      ],
+      "packages_lpa": [
+        3.8,
+        4.2
+      ],
+      "total_hires_3yr": 120
+    },
+    {
+      "company_id": "CMP007",
+      "name": "Siemens",
+      "industry": "Engineering",
+      "most_recent_visit_year": 2023,
+      "roles": [
+        "Design Engineer"
+      ],
+      "packages_lpa": [
+        6.5,
+        12.5
+      ],
+      "total_hires_3yr": 12
+    },
+    {
+      "company_id": "CMP008",
+      "name": "Cognizant",
+      "industry": "IT Services",
+      "most_recent_visit_year": 2024,
+      "roles": [
+        "Developer"
+      ],
+      "packages_lpa": [
+        3.8,
+        5.0
+      ],
+      "total_hires_3yr": 140
+    }
+  ],
+  "internships": {
+    "top_internship_companies": [
+      "Amazon",
+      "Google",
+      "TCS",
+      "Intel",
+      "Siemens"
+    ],
+    "internship_roles_common": [
+      "SWE Intern",
+      "Data Science Intern",
+      "Embedded Intern"
+    ]
+  }
+},
+"recruiters": [
+  {
+    "id": "R001",
+    "name": "Google",
+    "industry": "Tech",
+    "website": "https://careers.google.com",
+    "eligibility_branches": [
+      "CSE",
+      "AI_DS",
+      "ECE"
+    ],
+    "last_visit": "2024-11-10"
+  },
+  {
+    "id": "R002",
+    "name": "Amazon",
+    "industry": "Tech",
+    "website": "https://amazon.jobs",
+    "eligibility_branches": [
+      "CSE",
+      "AI_DS"
+    ],
+    "last_visit": "2024-10-20"
+  },
+  {
+    "id": "R003",
+    "name": "TCS",
+    "industry": "IT",
+    "website": "https://tcs.com/careers",
+    "eligibility_branches": [
+      "All"
+    ],
+    "last_visit": "2024-09-12"
+  },
+  {
+    "id": "R004",
+    "name": "Infosys",
+    "industry": "IT",
+    "website": "https://infosys.com/careers",
+    "eligibility_branches": [
+      "All"
+    ],
+    "last_visit": "2024-09-25"
+  }
+],
+"infrastructure": {
+  "library": {
+    "total_books": 70000,
+    "ebooks": 12000,
+    "journals": 5000,
+    "sections": [
+      "Reference",
+      "Circulation",
+      "Digital",
+      "Periodicals"
+    ],
+    "opening_hours": "08:00-22:00"
+  },
+  "labs": [
+    {
+      "id": "L001",
+      "name": "AI & ML Lab",
+      "department": "AI_DS",
+      "capacity": 40,
+      "equipment": [
+        "GPU Cluster",
+        "Workstations",
+        "Datasets"
+      ]
+    },
+    {
+      "id": "L002",
+      "name": "Embedded Systems Lab",
+      "department": "ECE",
+      "capacity": 30,
+      "equipment": [
+        "Microcontrollers",
+        "Oscilloscopes",
+        "Logic Analyzers"
+      ]
+    },
+    {
+      "id": "L003",
+      "name": "Thermal Lab",
+      "department": "ME",
+      "capacity": 25,
+      "equipment": [
+        "Wind Tunnel",
+        "Thermal Analyzers"
+      ]
+    }
+  ],
+  "sports": {
+    "facilities": [
+      "Cricket Ground",
+      "Football Ground",
+      "Basketball Court",
+      "Gymnasium",
+      "Badminton Courts"
+    ],
+    "sports_coach_contact": "sports@vit.edu"
+  },
+  "auditorium": {
+    "name": "Main Auditorium",
+    "capacity": 1200,
+    "av_equipment": [
+      "Projector",
+      "Sound System",
+      "Stage Lighting"
+    ]
+  },
+  "medical": {
+    "clinic_name": "Campus Health Centre",
+    "services": [
+      "First Aid",
+      "General Physician",
+      "Counselling"
+    ],
+    "timing": "09:00-17:00",
+    "emergency_contact": "+91-20-2420-2200"
+  }
+},
+"clubs_and_societies": [
+  {
+    "id": "CL001",
+    "name": "CSI VIT",
+    "type": "Technical",
+    "about": "Coding competitions, workshops, guest lectures",
+    "faculty_coordinator": "Prof. Sneha Patil"
+  },
+  {
+    "id": "CL002",
+    "name": "Robotics Club",
+    "type": "Technical",
+    "about": "Robotics projects, competitions",
+    "faculty_coordinator": "Dr. Rahul Patankar"
+  },
+  {
+    "id": "CL003",
+    "name": "Cultural Club",
+    "type": "Cultural",
+    "about": "Music, dance, drama events",
+    "faculty_coordinator": "Prof. Priya Bendre"
+  },
+  {
+    "id": "CL004",
+    "name": "Entrepreneurship Cell",
+    "type": "Entrepreneurship",
+    "about": "Startup mentoring and incubation",
+    "faculty_coordinator": "Dr. Jayashree Kadam"
+  }
+],
+"events_and_fests": [
+  {
+    "id": "EV2024-TECH",
+    "name": "TechFest 2024",
+    "type": "Technical",
+    "start_date": "2024-10-12",
+    "end_date": "2024-10-14",
+    "expected_participants": 1500,
+    "highlights": [
+      "Hackathon",
+      "Project Expo",
+      "Workshops"
+    ]
+  },
+  {
+    "id": "EV2024-CULT",
+    "name": "Cultural Night 2024",
+    "type": "Cultural",
+    "start_date": "2024-12-05",
+    "end_date": "2024-12-06",
+    "expected_participants": 2000,
+    "highlights": [
+      "Concerts",
+      "Dance",
+      "Drama"
+    ]
+  },
+  {
+    "id": "EV2024-TEDX",
+    "name": "TEDx VIT Pune 2024",
+    "type": "Seminar",
+    "date": "2024-08-20",
+    "speakers": [
+      "Industry Leaders",
+      "Alumni"
+    ],
+    "attendees": 500
+  }
+],
+"research_projects": [
+  {
+    "project_id": "RP001",
+    "title": "AI for Early Disease Detection",
+    "department": "AI_DS",
+    "principal_investigator": "Dr. Arun Joshi",
+    "collaborators": [
+      "Local Hospital"
+    ],
+    "funding": "UGC-Industry",
+    "year_started": 2023,
+    "status": "Ongoing"
+  },
+  {
+    "project_id": "RP002",
+    "title": "Low-power IoT Nodes",
+    "department": "ECE",
+    "principal_investigator": "Dr. Vikram Deshmukh",
+    "collaborators": [
+      "Industrial Partner"
+    ],
+    "funding": "AICTE",
+    "year_started": 2022,
+    "status": "Completed"
+  },
+  {
+    "project_id": "RP003",
+    "title": "Sustainable Concrete Mixes",
+    "department": "CE",
+    "principal_investigator": "Dr. Parag Desai",
+    "funding": "Government Grant",
+    "year_started": 2021,
+    "status": "Ongoing"
+  }
+],
+"patents_and_ip": [
+  {
+    "patent_id": "P2023001",
+    "title": "Energy-efficient motor control",
+    "inventors": [
+      "Dr. Anupam Singh",
+      "Prof. Aman Kulkarni"
+    ],
+    "year": 2023,
+    "status": "Granted"
+  },
+  {
+    "patent_id": "P2024002",
+    "title": "Optimized CNN for low-power devices",
+    "inventors": [
+      "Dr. Arun Joshi",
+      "Prof. Priya Bendre"
+    ],
+    "year": 2024,
+    "status": "Filed"
+  }
+],
+"scholarships_and_financial_aid": [
+  {
+    "id": "SCH-MERIT",
+    "name": "Merit Scholarship",
+    "criteria": "Top 5% CGPA",
+    "amount_per_year": 50000,
+    "provider": "VIT"
+  },
+  {
+    "id": "SCH-SPORTS",
+    "name": "Sports Scholarship",
+    "criteria": "State/National medalists",
+    "amount_per_year": 40000,
+    "provider": "VIT Sports Department"
+  },
+  {
+    "id": "SCH-NEED",
+    "name": "Need-based Aid",
+    "criteria": "Family income < 3 LPA",
+    "amount_per_year": 30000,
+    "provider": "Student Welfare"
+  }
+],
+"alumni": [
+  {
+    "alumni_id": "AL001",
+    "name": "Karan Mehta",
+    "batch": 2015,
+    "degree": "B.Tech CSE",
+    "current_company": "Google",
+    "designation": "SWE II",
+    "linkedin": "https://linkedin.com/in/karanmehta"
+  },
+  {
+    "alumni_id": "AL002",
+    "name": "Priya Nair",
+    "batch": 2012,
+    "degree": "MBA",
+    "current_company": "Accenture",
+    "designation": "Manager",
+    "linkedin": "https://linkedin.com/in/priyanair"
+  }
+],
+"tpo": {
+  "tpo_head": {
+    "name": "Mr. Ashok Kulkar",
+    "email": "tpo@vit.edu",
+    "phone": "+91-20-2420-2300"
+  },
+  "team": [
+    {
+      "name": "Ms. Ritu Shah",
+      "role": "TPO Coordinator",
+      "email": "ritu.shah@vit.edu"
+    },
+    {
+      "name": "Mr. Vishal Jadhav",
+      "role": "Placement Officer",
+      "email": "vishal.jadhav@vit.edu"
+    }
+  ],
+  "process_for_companies": "Companies register via official portal -> TPO verifies -> Slot allocation -> Pre-placement talks -> Hiring",
+  "placement_portal_url": "https://placements.vit.edu"
+},
+"exam_cell": {
+  "controller": {
+    "name": "Dr. Rahul Patankar",
+    "email": "examcell@vit.edu"
+  },
+  "functions": [
+    "Exam scheduling",
+    "Evaluation",
+    "Marksheet issuance",
+    "Grievance handling"
+  ],
+  "grading_system": {
+    "scale": "10-point SPI/CGPA",
+    "passing_criteria": "40% & minimum CGPA 5.0"
+  }
+},
+"results": [
+  {
+    "id": "RES2024-CSE-SEM4",
+    "year": 2024,
+    "semester": 4,
+    "branch": "CSE",
+    "appearances": 180,
+    "passed": 170,
+    "pass_percentage": 94.4
+  },
+  {
+    "id": "RES2024-AIDS-SEM4",
+    "year": 2024,
+    "semester": 4,
+    "branch": "AI_DS",
+    "appearances": 60,
+    "passed": 56,
+    "pass_percentage": 93.3
+  }
+],
+"admissions": {
+  "entry_modes": [
+    "JEE Main",
+    "MHT-CET",
+    "Lateral Entry"
+  ],
+  "eligibility": "12th (PCM) with minimum 50% or qualifying score in entrance exams",
+  "application_process": "Online application -> Document verification -> Counseling -> Seat allotment",
+  "important_dates": {
+    "application_start": "2025-01-10",
+    "application_end": "2025-04-30",
+    "counseling_start": "2025-07-01"
+  },
+  "fees_structure": [
+    {
+      "programme": "B.Tech",
+      "tuition_fee_per_year": 120000,
+      "one_time_admission_fee": 15000
+    },
+    {
+      "programme": "MTech",
+      "tuition_fee_per_year": 90000
+    }
+  ],
+  "scholarships_info_url": "https://www.vit.edu/scholarships"
+},
+"transport": {
+  "bus_routes": [
+    {
+      "route_id": "B1",
+      "start": "Kothrud",
+      "stops": [
+        "Kothrud",
+        "Deccan",
+        "Swargate",
+        "Bibwewadi"
+      ],
+      "timings": "07:00-10:00,16:00-19:00"
+    },
+    {
+      "route_id": "B2",
+      "start": "Hinjewadi",
+      "stops": [
+        "Hinjewadi",
+        "Aundh",
+        "Koregaon Park",
+        "Bibwewadi"
+      ],
+      "timings": "06:30-09:30,17:00-20:00"
+    }
+  ],
+  "fleet_size": 12,
+  "transport_contact": "transport@vit.edu"
+},
+"canteen_and_food": {
+  "canteens": [
+    {
+      "id": "CANTEEN_MAIN",
+      "name": "Main Canteen",
+      "timings": "08:00-21:00",
+      "popular_items": [
+        "Misal Pav",
+        "Vada Pav",
+        "South Indian Thali"
+      ]
+    },
+    {
+      "id": "CANTEEN_NORTH",
+      "name": "North Canteen",
+      "timings": "09:00-20:00",
+      "popular_items": [
+        "Biryani",
+        "Pasta",
+        "Coffee"
+      ]
+    }
+  ],
+  "feedback_system_url": "https://intranet.vit.edu/canteen-feedback",
+  "special_diet_support": true
+},
+"gallery": [
+  {
+    "image_id": "IMG001",
+    "title": "Aerial Campus View",
+    "url": "/assets/images/campus_aerial.jpg"
+  },
+  {
+    "image_id": "IMG002",
+    "title": "Central Library",
+    "url": "/assets/images/library.jpg"
+  },
+  {
+    "image_id": "IMG003",
+    "title": "Main Auditorium",
+    "url": "/assets/images/auditorium.jpg"
+  }
+],
+"notices": [
+  {
+    "notice_id": "N2025-001",
+    "title": "Application Portal Open",
+    "date": "2025-01-12",
+    "content": "Admissions portal open for academic year 2025-26. Apply online."
+  },
+  {
+    "notice_id": "N2025-002",
+    "title": "Convocation 2025",
+    "date": "2025-03-20",
+    "content": "Convocation scheduled on March 20, 2025 at Main Auditorium."
+  }
+],
+"faqs": [
+  {
+    "q_id": "FAQ-1",
+    "question": "What is the admission criteria for B.Tech?",
+    "answer": "Admission is based on JEE Main / MHT-CET followed by counseling."
+  },
+  {
+    "q_id": "FAQ-2",
+    "question": "Are hostels available?",
+    "answer": "Yes, boys and girls hostels are available on campus with mess facilities."
+  }
+],
+"feedback_and_forms": {
+  "student_feedback_form_template": {
+    "form_id": "FDBK-2025-01",
+    "fields": [
+      {
+        "name": "student_id",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "rating_overall",
+        "type": "number",
+        "min": 1,
+        "max": 5,
+        "required": true
+      },
+      {
+        "name": "comments",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "submit_url": "https://intranet.vit.edu/feedback/submit"
+  },
+  "hostel_complaint_form": {
+    "form_id": "HOSTEL-COMPL",
+    "submit_url": "https://intranet.vit.edu/hostel/complaint"
+  }
+},
+"student_corner": {
+  "clubs_listing_url": "https://students.vit.edu/clubs",
+  "support_services": [
+    "Counselling",
+    "Peer Mentoring",
+    "Career Guidance"
+  ],
+  "student_portal": "https://students.vit.edu"
+},
+"alumni_relations": {
+  "alumni_portal": "https://alumni.vit.edu",
+  "upcoming_reunion": {
+    "batch": "2015",
+    "date": "2025-12-15",
+    "location": "VIT Campus"
+  },
+  "mentorship_program": {
+    "name": "VIT Alumnus Mentorship",
+    "registration_url": "https://alumni.vit.edu/mentor"
+  }
+},
+"incubation_and_startups": {
+  "incubation_center": {
+    "name": "VIT Incubation Hub",
+    "focus_areas": [
+      "AI",
+      "IoT",
+      "CleanTech"
+    ],
+    "startup_count": 45
+  },
+  "startup_successes": [
+    {
+      "startup": "InnoSensors",
+      "year": 2023,
+      "status": "Funded"
+    },
+    {
+      "startup": "GreenGrid",
+      "year": 2024,
+      "status": "Pilot"
+    }
+  ]
+},
+"research_output_summary": {
+  "papers_published_2024": 220,
+  "conferences_hosted_2024": 12,
+  "patents_filed_2024": 8
+},
+"policies": {
+  "academic_integrity": "Zero tolerance for plagiarism. Honor code enforced.",
+  "attendance_policy": "Minimum 75% attendance required for semester eligibility.",
+  "refund_policy": "Refunds as per institute guidelines; see admissions policy page."
+},
+"sample_documents": {
+  "placement_policy_document_url": "https://intranet.vit.edu/docs/placement_policy.pdf",
+  "hostel_rules_url": "https://intranet.vit.edu/docs/hostel_rules.pdf"
+},
+"humor_and_student_voice": [
+  {
+    "id": "H001",
+    "content": "Mess food rating: 3.5/5 but vibes 100/100 😂"
+  },
+  {
+    "id": "H002",
+    "content": "When deadline meets debugging — coffee becomes prayer 🙏"
+  }
+],
+"data_management_and_rag": {
+  "documents_collection_schema": {
+    "fields": [
+      "_id",
+      "sectionId",
+      "title",
+      "content",
+      "lang",
+      "category",
+      "metadata",
+      "createdAt",
+      "updatedAt",
+      "updatedBy"
+    ]
+  },
+  "embeddings_collection_schema": {
+    "fields": [
+      "_id",
+      "doc_id",
+      "chunk",
+      "chunk_index",
+      "tokens",
+      "lang",
+      "category",
+      "metadata",
+      "embedding",
+      "createdAt"
+    ]
+  },
+  "recommended_chunk_size_tokens": 300,
+  "embedding_model_notes": "Use a model that supports vector length 1536 or 256 depending on provider; store floats as arrays"
+}
+}
