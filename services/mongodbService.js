@@ -100,14 +100,21 @@ class MongoDBService {
     /**
      * Get all documents
      * @param {Object} filter - Optional filter
+     * @param {Object} options - Optional query options (sort, limit, etc.)
      * @returns {Promise<Array>}
      */
-    async getAllDocuments(filter = {}) {
+    async getAllDocuments(filter = {}, options = {}) {
         try {
             const db = mongodbConnection.getDb();
             const collection = db.collection(this.documentsCollection);
 
-            return await collection.find(filter).toArray();
+            let cursor = collection.find(filter);
+
+            if (options.sort) {
+                cursor = cursor.sort(options.sort);
+            }
+
+            return await cursor.toArray();
         } catch (error) {
             logger.error(`Failed to get documents: ${error.message}`);
             throw error;

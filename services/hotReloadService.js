@@ -73,6 +73,12 @@ class HotReloadService {
      */
     async reindexSingleDocument(document) {
         try {
+            // Validate document first
+            if (!document || !document.title || !document.content) {
+                logger.warn(`⚠️ Skipping malformed document (ID: ${document._id}) - Missing title or content`);
+                return { skipped: true };
+            }
+
             logger.info(`  Reindexing: ${document.title}`);
 
             // 1. Delete old embeddings for this document
@@ -80,6 +86,11 @@ class HotReloadService {
 
             // 2. Generate new chunks
             const chunks = chunkingUtility.chunkDocument(document);
+
+            if (chunks.length === 0) {
+                logger.warn(`⚠️ Skipping document ${document.title} - No chunks generated (empty content?)`);
+                return { skipped: true };
+            }
 
             // 3. Generate embeddings
             const chunkTexts = chunks.map(c => c.chunk);
@@ -104,8 +115,12 @@ class HotReloadService {
             await faissService.saveIndex();
 
             logger.info(`  ✅ Reindexed: ${document.title} (${embeddings.length} embeddings)`);
+            return { success: true };
         } catch (error) {
-            logger.error(`  ❌ Reindex failed for ${document.title}: ${error.message}`);
+            logger.error(`  ❌ Reindex failed for ${document?.title || 'Unknown Document'}: ${error.message}`);
+            // Don't throw here for batch operations, just log error so others can proceed
+            // But if specific reindex fails, maybe rethrow? 
+            // Logic in fullReindex catches it anyway. Let's throw to indicate failure for this doc.
             throw error;
         }
     }
@@ -115,16 +130,33 @@ class HotReloadService {
      */
     async fullReindex() {
         try {
-            logger.info('🔄 Starting full reindex...');
+            logger.info('🔄 Starting full reindex (Latest -> Oldest)...');
 
-            const documents = await mongodbService.getAllDocuments();
+            // Fetch with sorting: createdAt -1 (Newest first)
+            const documents = await mongodbService.getAllDocuments({}, { sort: { createdAt: -1 } });
+
+            logger.info(`Found ${documents.length} documents to reindex.`);
+
+            let successCount = 0;
+            let skippedCount = 0;
+            let errorCount = 0;
 
             for (const doc of documents) {
-                await this.reindexSingleDocument(doc);
+                try {
+                    const result = await this.reindexSingleDocument(doc);
+                    if (result && result.skipped) {
+                        skippedCount++;
+                    } else {
+                        successCount++;
+                    }
+                } catch (err) {
+                    errorCount++;
+                    // Continue to next document even if one fails
+                }
             }
 
-            logger.info('✅ Full reindex completed');
-            return { success: true, count: documents.length };
+            logger.info(`✅ Full reindex completed. Success: ${successCount}, Skipped: ${skippedCount}, Errors: ${errorCount}`);
+            return { success: true, count: documents.length, stats: { success: successCount, skipped: skippedCount, errors: errorCount } };
         } catch (error) {
             logger.error(`Full reindex error: ${error.message}`);
             throw error;

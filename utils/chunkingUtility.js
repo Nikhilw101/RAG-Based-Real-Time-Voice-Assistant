@@ -53,7 +53,7 @@ class ChunkingUtility {
             const chunkSize = options.chunkSize || this.chunkSize;
             const chunkOverlap = options.chunkOverlap || this.chunkOverlap;
 
-            if (!text || text.trim().length === 0) {
+            if (!text || typeof text !== 'string' || text.trim().length === 0) {
                 return [];
             }
 
