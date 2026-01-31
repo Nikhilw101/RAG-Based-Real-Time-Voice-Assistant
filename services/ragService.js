@@ -85,8 +85,15 @@ class RagService {
 
             logger.info(`Processing RAG query: "${query}" (${language})`);
 
+            // 0. Translate to English if needed (for better retrieval)
+            let searchQuery = query;
+            if (language !== 'en') {
+                searchQuery = await groqLLMService.translateToEnglish(query, language);
+                logger.info(`Using translated query for search: "${searchQuery}"`);
+            }
+
             // 1. Search relevant chunks (increased limit to get more results)
-            let allChunks = await this.search(query, 10);
+            let allChunks = await this.search(searchQuery, 10);
 
             // 2. Prioritize uploaded documents
             const uploadedDocs = allChunks.filter(c => c.category === 'uploaded_document');

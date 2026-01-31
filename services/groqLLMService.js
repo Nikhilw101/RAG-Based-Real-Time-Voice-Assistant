@@ -83,6 +83,51 @@ Output (just the 2-letter code):`;
     }
 
     /**
+     * Translate text to English
+     * @param {string} text - Text to translate
+     * @param {string} sourceLanguage - Source language code (optional)
+     * @returns {Promise<string>} - Translated English text
+     */
+    async translateToEnglish(text, sourceLanguage) {
+        try {
+            if (!text || text.trim().length === 0) return '';
+
+            logger.info(`Translating to English (from ${sourceLanguage || 'auto'})...`);
+
+            const prompt = `Translate the following ${sourceLanguage ? sourceLanguage + ' ' : ''}text to English. 
+Return ONLY the English translation, nothing else.
+
+Text: "${text}"
+
+English Translation:`;
+
+            const response = await this.axiosInstance.post('/chat/completions', {
+                model: this.model,
+                messages: [
+                    {
+                        role: 'system',
+                        content: 'You are a professional translator. Translate text to English accurately. Return ONLY the translation.'
+                    },
+                    {
+                        role: 'user',
+                        content: prompt
+                    }
+                ],
+                temperature: 0.1,
+                max_tokens: 1000
+            });
+
+            const translation = response.data.choices[0].message.content.trim();
+            logger.info(`✅ Translated: "${text}" -> "${translation}"`);
+
+            return translation;
+        } catch (error) {
+            logger.error(`Translation error: ${error.message}`);
+            return text; // Fallback to original text
+        }
+    }
+
+    /**
      * Generate RAG response
      * @param {string} userQuery - User's question
      * @param {Array<string>} retrievedChunks - Retrieved context chunks
