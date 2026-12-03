@@ -3,7 +3,6 @@
  * Handles PDF and Word document text extraction
  */
 
-const pdf = require('pdf-parse');
 const mammoth = require('mammoth');
 const logger = require('../utils/logger');
 
@@ -16,6 +15,10 @@ class DocumentExtractionService {
     async extractFromPDF(buffer) {
         try {
             logger.info('Extracting text from PDF...');
+            // Loaded lazily so pdf-parse's debug entry point never runs while
+            // the server is starting in a bundled environment.
+            // eslint-disable-next-line global-require
+            const pdf = require('pdf-parse');
             const data = await pdf(buffer);
             const text = data.text.trim();
 

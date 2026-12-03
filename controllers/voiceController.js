@@ -4,6 +4,8 @@
  */
 
 const voicePipelineService = require('../services/voicePipelineService');
+const mongodbConnection = require('../utils/mongodbConnection');
+const faissService = require('../services/faissService');
 const logger = require('../utils/logger');
 
 class VoiceController {
@@ -210,13 +212,21 @@ class VoiceController {
    * Health check endpoint
    */
   async health(req, res) {
+    const vectorStats = faissService.getStats();
+    const mongoConnected = mongodbConnection.isConnected();
+    const healthy = mongoConnected && vectorStats.isInitialized;
+
     res.json({
       success: true,
-      status: 'healthy',
+      status: healthy ? 'healthy' : 'degraded',
       services: {
-        whisper: 'configured',
-        gemini: 'configured',
-        elevenlabs: 'configured'
+        whisper: 'groq-configured',
+        llm: 'groq-configured',
+        elevenlabs: 'configured',
+        mongodb: mongoConnected ? 'connected' : 'disconnected',
+        vectorStore: vectorStats.isInitialized
+          ? `ready (${vectorStats.totalVectors} vectors, ${vectorStats.source})`
+          : 'not initialized'
       },
       timestamp: new Date().toISOString()
     });

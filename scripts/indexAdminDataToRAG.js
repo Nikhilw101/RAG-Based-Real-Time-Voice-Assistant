@@ -17,6 +17,11 @@ async function indexAdminData() {
         await mongodbService.connect();
         await faissService.initialize();
 
+        // The final index is rebuilt from MongoDB after all admin content is
+        // embedded, so discard any stale vectors loaded above.
+        faissService.vectors = [];
+        faissService.ids = [];
+
         const db = mongodbConnection.getDb();
 
         // Clear old embeddings for admin data categories
@@ -167,8 +172,22 @@ async function indexAdminData() {
         }
         console.log(`✅ Indexed ${faqs.length} FAQs`);
 
-        // Save FAISS index
-        console.log('\n💾 Saving FAISS index...');
+        // Rebuild the in-memory index from MongoDB so it also contains any
+        // uploaded-document vectors that were not part of this pass.
+        console.log('\n💾 Rebuilding vector index from MongoDB...');
+        const allEmbeddings = await mongodbService.getAllEmbeddingVectors();
+        faissService.vectors = [];
+        faissService.ids = [];
+        for (const row of allEmbeddings) {
+            if (!Array.isArray(row.embedding) || row.embedding.length !== faissService.dimension) {
+                continue;
+            }
+            faissService.vectors.push(new Float32Array(row.embedding));
+            faissService.ids.push(row._id.toString());
+        }
+        faissService.isInitialized = true;
+        console.log(`   Vectors in MongoDB: ${faissService.vectors.length}`);
+
         await faissService.saveIndex();
 
         console.log('\n✅ Admin data indexing completed!');

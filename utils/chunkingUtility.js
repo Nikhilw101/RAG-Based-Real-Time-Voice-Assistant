@@ -3,15 +3,40 @@
  * Splits documents into chunks of 200-400 tokens with overlap
  */
 
-const { encoding_for_model } = require('tiktoken');
 const logger = require('./logger');
 
 class ChunkingUtility {
     constructor() {
-        // Use cl100k_base encoding (GPT-3.5/GPT-4 tokenizer)
-        this.encoding = encoding_for_model('gpt-3.5-turbo');
+        // tiktoken is loaded lazily: its WASM binary is not always available in
+        // bundled serverless environments, and a missing tokenizer must not stop
+        // the API from starting.
+        this.encoding = null;
+        this.encodingUnavailable = false;
         this.chunkSize = parseInt(process.env.CHUNK_SIZE) || 300;
         this.chunkOverlap = parseInt(process.env.CHUNK_OVERLAP) || 50;
+    }
+
+    /**
+     * Load the tokenizer on first use.
+     * @returns {Object|null}
+     */
+    _getEncoding() {
+        if (this.encoding || this.encodingUnavailable) {
+            return this.encoding;
+        }
+
+        try {
+            // eslint-disable-next-line global-require
+            const { encoding_for_model } = require('tiktoken');
+            this.encoding = encoding_for_model('gpt-3.5-turbo');
+        } catch (error) {
+            this.encodingUnavailable = true;
+            logger.warn(
+                `tiktoken is unavailable, falling back to approximate token counts: ${error.message}`
+            );
+        }
+
+        return this.encoding;
     }
 
     /**
@@ -20,8 +45,14 @@ class ChunkingUtility {
      * @returns {number}
      */
     countTokens(text) {
+        const encoding = this._getEncoding();
+        if (!encoding) {
+            // Fallback: rough estimate (1 token ≈ 4 characters)
+            return Math.ceil(text.length / 4);
+        }
+
         try {
-            const tokens = this.encoding.encode(text);
+            const tokens = encoding.encode(text);
             return tokens.length;
         } catch (error) {
             logger.error(`Token counting error: ${error.message}`);
@@ -158,6 +189,7 @@ class ChunkingUtility {
     free() {
         if (this.encoding) {
             this.encoding.free();
+            this.encoding = null;
         }
     }
 }

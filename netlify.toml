@@ -1,0 +1,21 @@
+[build]
+  # The React app lives in a subdirectory, so its dependencies are installed
+  # explicitly. --include=dev guarantees Vite is present even when Netlify
+  # builds with NODE_ENV=production.
+  command = "npm install --include=dev && npm --prefix frontend_Module_EDI_VOICE_25 install --include=dev && npm --prefix frontend_Module_EDI_VOICE_25 run build"
+  publish = "frontend_Module_EDI_VOICE_25/dist"
+
+[build.environment]
+  # Netlify Server requires Node.js 24 or later.
+  NODE_VERSION = "24"
+
+[server]
+  # Only used when VECTOR_STORE_SOURCE=file. With VECTOR_STORE_SOURCE=mongodb
+  # (recommended) vectors are loaded from MongoDB at instance startup.
+  #
+  # Paths in netlify.toml are relative to the project's base directory.
+  includedFiles = ["data/rag.index"]
+
+# Netlify Server (Early Access) runs the Express + Socket.IO backend as a
+# long-lived process. Route configuration lives in netlify/server/index.mjs so
+# static React files are still served by Netlify's CDN.

@@ -13,7 +13,9 @@ class GroqLLMService {
             throw new Error('GROQ_API_KEY is not set in environment variables');
         }
 
-        this.model = process.env.GROQ_LLM_MODEL || 'llama-3.3-70b-versatile';
+        // Groq retires models periodically. openai/gpt-oss-120b is available on
+        // current accounts; override with GROQ_LLM_MODEL if it changes again.
+        this.model = process.env.GROQ_LLM_MODEL || 'openai/gpt-oss-120b';
         this.temperature = parseFloat(process.env.GROQ_TEMPERATURE) || 0.3;
         this.maxTokens = parseInt(process.env.GROQ_MAX_TOKENS) || 1500; // Increased for detailed responses
         this.baseURL = 'https://api.groq.com/openai/v1';

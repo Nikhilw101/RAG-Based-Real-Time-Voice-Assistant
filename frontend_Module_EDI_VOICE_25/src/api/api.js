@@ -2,18 +2,20 @@
 // API CONFIGURATION
 // ============================================================================
 //
-// Backend uses Local Whisper (via @xenova/transformers) for Speech-to-Text
-// - No API keys required
-// - Processing happens locally on backend
-// - Supports: WAV, MP3, WebM, OGG, M4A
-// - Optimal: WAV 16-bit PCM, Mono, 16kHz
+// The backend handles Speech-to-Text (Groq Whisper), the vector RAG lookup,
+// and Text-to-Speech (ElevenLabs).
+//
+// Requests use the current origin by default, so the same build works on
+// Netlify (static site + /api routes on one domain) and locally through the
+// Vite dev proxy. Set VITE_API_BASE_URL only when the API lives elsewhere.
 //
 // ============================================================================
 
 import axios from 'axios';
 
-// Base URL for API endpoints
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+// Base URL for API endpoints. Empty string means "same origin".
+// The trailing slash is removed so paths do not become //api/...
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 // API Endpoints
 export const API_ENDPOINTS = {

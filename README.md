@@ -2,11 +2,13 @@
 
 Real-time voice assistant backend with complete pipeline: **Groq Whisper API (Speech-to-Text) → Groq LLM + Vector RAG (Text Processing) → ElevenLabs (Text-to-Speech)**
 
+> **Deploying to Netlify?** See [DEPLOY_NETLIFY.md](./DEPLOY_NETLIFY.md). The app runs on Netlify's long-lived Node server with MongoDB Atlas; no external vector database is required.
+
 ## 🚀 Features
 
 - **Real-time Voice Processing**: WebSocket support for low-latency streaming
 - **Speech-to-Text**: Groq Whisper API (whisper-large-v3, 2-5s response time, 99+ languages)
-- **Vector RAG**: Cohere embeddings + FAISS vector search + MongoDB + Groq LLM for contextual responses
+- **Vector RAG**: Cohere embeddings + in-process cosine-similarity search + MongoDB + Groq LLM for contextual responses
 - **Multilingual Support**: Auto-detects and responds in Marathi, Hindi, and English
 - **Text-to-Speech**: ElevenLabs API (Free Tier) for natural, emotional voice output
 - **Optimized Pipeline**: Fast, efficient processing with proper error handling
@@ -18,7 +20,7 @@ User Voice Input
     ↓
 Groq Whisper API (Speech-to-Text + Language Detection)
     ↓
-Vector RAG (Cohere Embeddings → FAISS Search → MongoDB → Groq LLM)
+Vector RAG (Cohere Embeddings → Vector Search → MongoDB → Groq LLM)
     ↓
 ElevenLabs (Text-to-Speech)
     ↓
@@ -35,56 +37,76 @@ npm install
 
 ### 2. Configure Environment
 
-Create a `.env` file in the root directory:
+Copy `.env.example` to `.env` and fill in the API keys:
+
+```bash
+cp .env.example .env
+```
+
+Key settings:
 
 ```env
 # Server Configuration
 PORT=3000
 NODE_ENV=development
-
-# CORS Configuration
 CORS_ORIGIN=*
 
-# Groq API (Free Tier - Whisper + LLM)
+# Groq API (Whisper + LLM)
 GROQ_API_KEY=your_groq_api_key
 GROQ_WHISPER_MODEL=whisper-large-v3
-GROQ_LLM_MODEL=llama-3.3-70b-versatile
-GROQ_TEMPERATURE=0.7
-GROQ_MAX_TOKENS=1000
+GROQ_LLM_MODEL=openai/gpt-oss-120b
+GROQ_TEMPERATURE=0.3
+GROQ_MAX_TOKENS=1500
 
-# Cohere API (Free Tier - Embeddings)
+# Cohere API (Embeddings)
 COHERE_API_KEY=your_cohere_api_key
-COHERE_MODEL=embed-multilingual-v3.0
+EMBEDDING_MODEL=embed-english-v3.0
+EMBEDDING_DIMENSION=1024
 
 # MongoDB Configuration
-MONGODB_URI=mongodb://localhost:27017/edi_voice_db
-MONGODB_DB_NAME=edi_voice_db
+MONGODB_URI=mongodb://localhost:27017/
+MONGODB_DB_NAME=edi_voice_rag
 
-# ElevenLabs API (Free Tier - Text-to-Speech)
+# ElevenLabs API (Text-to-Speech)
 ELEVENLABS_API_KEY=your_elevenlabs_api_key
-ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM
-ELEVENLABS_MODEL_ID=eleven_turbo_v2_5
+ELEVENLABS_MODEL_ID=eleven_turbo_v2
 
-# FAISS Configuration
-FAISS_INDEX_PATH=./data/faiss_index
-VECTOR_DIMENSION=1024
+# Vector store: mongodb (recommended) or file
+VECTOR_STORE_SOURCE=mongodb
+FAISS_INDEX_PATH=./data/rag.index
 
-# Rate Limiting
-RATE_LIMIT_WINDOW_MS=60000
-RATE_LIMIT_MAX_REQUESTS=20
-
-# Logging
-LOG_LEVEL=info
+# Admin panel (change these before deploying)
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=change-me-before-deploying
+ADMIN_TOKEN_SECRET=generate-a-long-random-string
 ```
+
+> `EMBEDDING_MODEL` and `EMBEDDING_DIMENSION` must match each other. The default
+> `embed-english-v3.0` produces 1024-dimensional vectors.
+
+### 2b. Frontend (Optional)
+
+```bash
+cd frontend_Module_EDI_VOICE_25
+npm install
+npm run dev
+```
+
+The Vite dev server proxies `/api` and `/socket.io` to `http://localhost:3000`,
+so no API URL needs to be configured. See `frontend_Module_EDI_VOICE_25/.env.example`.
 
 ### 3. Prepare Dataset & Database
 
-1. **MongoDB**: Ensure MongoDB is running locally or update `MONGODB_URI` in `.env`
-2. **Index Data**: Run the indexing script to populate MongoDB and create FAISS vector index:
+1. **MongoDB**: Ensure MongoDB is running locally (or use a MongoDB Atlas URI) and update `MONGODB_URI` in `.env`
+2. **Seed sample data** (optional, for a fresh database):
+   ```bash
+   node scripts/populateVITPuneData.js
+   ```
+3. **Build embeddings**: Generate embeddings for departments, faculty, courses, hostels, notices, and FAQs:
    ```bash
    node scripts/indexAdminDataToRAG.js
    ```
-3. **Verify**: Check that data is indexed in MongoDB and FAISS index is created
+4. **Verify**: The indexing script prints the number of vectors stored in MongoDB.
 
 ### 4. Start Server
 
@@ -153,12 +175,11 @@ Health check endpoint
   "success": true,
   "status": "healthy",
   "services": {
-    "groqWhisper": "configured",
-    "groqLLM": "configured",
-    "cohere": "configured",
+    "whisper": "groq-configured",
+    "llm": "groq-configured",
+    "elevenlabs": "configured",
     "mongodb": "connected",
-    "faiss": "loaded",
-    "elevenlabs": "configured"
+    "vectorStore": "ready (123 vectors, mongodb)"
   },
   "timestamp": "2025-01-XX..."
 }
@@ -253,7 +274,7 @@ socket.on('voice:stream:complete', (data) => {
 │   ├── groqWhisperService.js   # Groq Whisper STT service
 │   ├── groqLLMService.js       # Groq LLM service
 │   ├── ragService.js           # Vector RAG orchestrator
-│   ├── faissService.js         # FAISS vector search
+│   ├── faissService.js         # In-memory vector search
 │   ├── embeddingService.js     # Cohere embeddings
 │   ├── mongodbService.js       # MongoDB operations
 │   ├── elevenlabsService.js    # ElevenLabs TTS service
@@ -261,14 +282,18 @@ socket.on('voice:stream:complete', (data) => {
 ├── sockets/
 │   └── voiceSocket.js          # WebSocket handlers
 ├── middleware/
-│   └── rateLimiter.js          # Rate limiting
+│   └── adminAuth.js            # Stateless HMAC admin auth
 ├── utils/
 │   ├── logger.js               # Logging utility
 │   └── errorHandler.js         # Error handling
 ├── scripts/
-│   └── indexAdminDataToRAG.js  # Data indexing script
+│   ├── populateVITPuneData.js  # Seed sample college data
+│   └── indexAdminDataToRAG.js  # Build embeddings
+├── netlify/
+│   └── server/index.mjs        # Netlify Server entry point
+├── netlify.toml                # Netlify build + server config
 └── data/
-    └── faiss_index/            # FAISS vector index
+    └── rag.index               # Optional file-backed vector index
 ```
 
 ## 🔧 Services
@@ -280,19 +305,24 @@ socket.on('voice:stream:complete', (data) => {
 - **Features**: Multilingual support (Marathi, Hindi, English), robust language detection
 
 ### Vector RAG Service
-- **Embeddings**: Cohere `embed-multilingual-v3.0` (1024 dimensions)
-- **Vector Search**: FAISS for fast similarity search
+- **Embeddings**: Cohere `embed-english-v3.0` by default (1024 dimensions); set
+  `EMBEDDING_MODEL=embed-multilingual-v3.0` for multilingual embeddings
+- **Vector Search**: In-process cosine similarity over `Float32Array` vectors
+  (pure JavaScript, no native FAISS binary)
+- **Vector Source**: `VECTOR_STORE_SOURCE=mongodb` loads vectors from the
+  `embeddings` collection at startup; `file` loads `data/rag.index`
 - **Database**: MongoDB for structured data storage
-- **LLM**: Groq `llama-3.3-70b-versatile` for response generation
-- **Functionality**: 
+- **LLM**: Groq `openai/gpt-oss-120b` for response generation
+- **Functionality**:
   - Converts queries to embeddings
-  - Searches FAISS index for relevant context
+  - Searches the in-memory vector index for relevant context
   - Retrieves full documents from MongoDB
   - Generates contextual responses using Groq LLM
   - Supports multilingual queries and responses
 
 ### ElevenLabs Service
-- **Model**: `eleven_turbo_v2_5` (optimized for speed)
+- **Model**: `eleven_turbo_v2` (optimized for speed; multilingual model is used
+  automatically for Hindi and Marathi)
 - **Features**: Emotional, natural voice output with multilingual support
 - **Voice Settings**: Configurable stability, similarity boost, style
 
@@ -310,10 +340,10 @@ All endpoints return consistent error format:
 
 - **Free Tier APIs**: Groq (Whisper + LLM), Cohere (Embeddings), ElevenLabs (TTS)
 - Audio files limited to **10MB** per request
-- Rate limiting: **20 requests per minute** (configurable)
-- Vector search powered by FAISS for fast similarity matching
-- MongoDB stores indexed documents for retrieval
+- Vector search is pure JavaScript, so no native FAISS build step is required
+- MongoDB stores documents, embeddings, and admin content
 - Supports **Marathi, Hindi, and English** with auto-detection
+- Requires **Node.js 20+** locally; Netlify Server requires **Node.js 24+**
 
 ## 🔐 Security
 

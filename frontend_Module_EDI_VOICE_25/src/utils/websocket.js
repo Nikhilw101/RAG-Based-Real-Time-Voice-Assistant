@@ -4,8 +4,13 @@
 
 import { io } from 'socket.io-client';
 
-// Base URL for WebSocket
-const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+// Socket.IO connects to the current origin by default (same domain on Netlify,
+// proxied to the backend by Vite during local development). Set VITE_WS_BASE_URL
+// only when the WebSocket server lives on a different origin.
+const WS_BASE_URL =
+  import.meta.env.VITE_WS_BASE_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  undefined;
 
 /**
  * Create and connect to WebSocket server
@@ -20,12 +25,17 @@ export const createWebSocket = (options = {}) => {
     reconnectionAttempts = 5,
   } = options;
 
-  const socket = io(WS_BASE_URL, {
+  const connectionOptions = {
     transports,
     reconnection,
     reconnectionDelay,
     reconnectionAttempts,
-  });
+  };
+
+  // io() without a URL connects to the current origin.
+  const socket = WS_BASE_URL
+    ? io(WS_BASE_URL, connectionOptions)
+    : io(connectionOptions);
 
   return socket;
 };

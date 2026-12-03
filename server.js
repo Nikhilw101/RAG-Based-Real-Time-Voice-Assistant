@@ -1,14 +1,18 @@
 /**
  * server.js
- * 
+ *
  * Purpose: Entry point of backend for voice assistant pipeline
- * 
+ *
  * Flow:
- * 1. User Voice Input → Local Whisper (Speech-to-Text)
- * 2. Processed Text → Gemini RAG (Search dataset & Generate response)
- * 3. Gemini Response → ElevenLabs (Text-to-Speech)
- * 
- * Real-time via WebSocket support
+ * 1. User Voice Input → Groq Whisper (Speech-to-Text)
+ * 2. Processed Text → Vector RAG (Search dataset & Generate response)
+ * 3. Response → ElevenLabs (Text-to-Speech)
+ *
+ * Real-time via WebSocket support.
+ *
+ * This module exports the Express app and the HTTP server so the same code
+ * can run locally (`node server.js`) and inside a long-lived Netlify Server
+ * (`netlify/server/index.mjs`).
  */
 
 const express = require('express');
@@ -24,10 +28,22 @@ const ragService = require('./services/ragService');
 
 const app = express();
 const server = http.createServer(app);
+
+// ---------------------------------------------------------------------------
+// CORS
+// ---------------------------------------------------------------------------
+const corsOrigins = (process.env.CORS_ORIGIN || '*')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const allowAllOrigins = corsOrigins.includes('*');
+
 const io = new Server(server, {
   cors: {
-    origin: process.env.CORS_ORIGIN || "*",
-    methods: ["GET", "POST"],
+    // `true` reflects the request origin, which is safer than "*" when
+    // credentials are enabled. Same-origin Netlify traffic does not need CORS.
+    origin: allowAllOrigins ? true : corsOrigins,
+    methods: ['GET', 'POST'],
     credentials: true
   }
 });
@@ -37,14 +53,30 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // CORS middleware
-const corsOrigin = process.env.CORS_ORIGIN || '*';
 app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', corsOrigin);
+  const requestOrigin = req.headers.origin;
+  let allowedOrigin;
+
+  if (allowAllOrigins) {
+    allowedOrigin = requestOrigin || '*';
+  } else {
+    allowedOrigin = corsOrigins.includes(requestOrigin)
+      ? requestOrigin
+      : corsOrigins[0];
+  }
+
+  res.header('Access-Control-Allow-Origin', allowedOrigin);
+  res.header('Vary', 'Origin');
   res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-Origin, Content-Type, Accept, Authorization');
+  res.header(
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-Origin, Content-Type, Accept, Authorization'
+  );
+
   if (req.method === 'OPTIONS') {
     return res.sendStatus(200);
   }
+
   next();
 });
 
@@ -52,7 +84,7 @@ app.use((req, res, next) => {
 app.use('/api/voice', voiceRoutes);
 app.use('/api/admin', require('./routes/admin')); // Admin panel routes
 
-// WebSocket setup
+// WebSocket setup. Netlify Server forwards upgrade requests to this server.
 setupVoiceSocket(io);
 
 // Error handling middleware
@@ -91,54 +123,75 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-// Initialize services on startup
+let initializationPromise = null;
+
+/**
+ * Initialize MongoDB, the vector store, and the RAG services.
+ * The promise is cached so Netlify Server instances initialize only once.
+ */
 async function initializeServices() {
-  try {
-    // Initialize RAG Service (Vector DB + MongoDB)
-    await ragService.initialize();
-    logger.info('✅ All services initialized successfully');
-  } catch (error) {
-    logger.error(`Failed to initialize services: ${error.message}`);
-    throw error;
+  if (!initializationPromise) {
+    initializationPromise = (async () => {
+      await ragService.initialize();
+      logger.info('✅ All services initialized successfully');
+    })().catch((error) => {
+      // Allow a later request/instance to retry after a transient failure.
+      initializationPromise = null;
+      logger.error(`Failed to initialize services: ${error.message}`);
+      throw error;
+    });
   }
+
+  return initializationPromise;
 }
 
-// Start server with proper error handling
-initializeServices()
-  .then(() => {
-    // Handle port errors gracefully
-    server.on('error', (error) => {
-      if (error.code === 'EADDRINUSE') {
-        logger.error(`❌ Port ${PORT} is already in use. Please:`);
-        logger.error('   1. Kill the process using the port:');
-        logger.error(`      Windows: netstat -ano | findstr :${PORT}`);
-        logger.error(`      Then: taskkill /PID <PID> /F`);
-        logger.error('   2. Or change PORT in .env file');
-        process.exit(1);
-      } else {
-        logger.error(`Server error: ${error.message}`);
-        process.exit(1);
-      }
-    });
+/**
+ * Start the local HTTP server. Netlify imports this module and exports
+ * `server` instead, so this function must not run in that environment.
+ */
+function startLocalServer() {
+  initializeServices()
+    .then(() => {
+      // Handle port errors gracefully
+      server.on('error', (error) => {
+        if (error.code === 'EADDRINUSE') {
+          logger.error(`❌ Port ${PORT} is already in use. Please:`);
+          logger.error('   1. Kill the process using the port:');
+          logger.error(`      Windows: netstat -ano | findstr :${PORT}`);
+          logger.error('      Then: taskkill /PID <PID> /F');
+          logger.error('   2. Or change PORT in .env file');
+          process.exit(1);
+        } else {
+          logger.error(`Server error: ${error.message}`);
+          process.exit(1);
+        }
+      });
 
-    server.listen(PORT, () => {
-      logger.info(`🚀 Server running on port ${PORT}`);
-      logger.info('✅ Voice assistant pipeline ready!');
-      logger.info('   📍 Endpoints:');
-      logger.info('      - POST /api/voice/process (Voice → Text → Vector RAG → Voice)');
-      logger.info('      - POST /api/voice/text (Text → Vector RAG → Voice)');
-      logger.info('      - GET  /api/voice/health (Health check)');
-      logger.info('   🔌 WebSocket Events:');
-      logger.info('      - voice:audio (Send audio for processing)');
-      logger.info('      - voice:text (Send text for processing)');
-      logger.info('      - voice:stream:* (Real-time streaming)');
-      logger.info('   🔧 Services (FREE TIER):');
-      logger.info('      - 🚀 Groq Whisper API (Fast STT)');
-      logger.info('      - 🧠 Vector RAG (MongoDB + FAISS + Groq LLM)');
-      logger.info('      - 🔊 ElevenLabs (Emotional Indian Voices)');
+      server.listen(PORT, () => {
+        logger.info(`🚀 Server running on port ${PORT}`);
+        logger.info('✅ Voice assistant pipeline ready!');
+        logger.info('   📍 Endpoints:');
+        logger.info('      - POST /api/voice/process (Voice → Text → Vector RAG → Voice)');
+        logger.info('      - POST /api/voice/text (Text → Vector RAG → Voice)');
+        logger.info('      - GET  /api/voice/health (Health check)');
+        logger.info('   🔌 WebSocket Events:');
+        logger.info('      - voice:audio (Send audio for processing)');
+        logger.info('      - voice:text (Send text for processing)');
+        logger.info('      - voice:stream:* (Real-time streaming)');
+        logger.info('   🔧 Services:');
+        logger.info('      - 🚀 Groq Whisper API (Fast STT)');
+        logger.info('      - 🧠 Vector RAG (MongoDB + in-memory vectors + Groq LLM)');
+        logger.info('      - 🔊 ElevenLabs (Emotional Indian Voices)');
+      });
+    })
+    .catch((error) => {
+      logger.error(`Failed to start server: ${error.message}`);
+      process.exit(1);
     });
-  })
-  .catch(error => {
-    logger.error(`Failed to start server: ${error.message}`);
-    process.exit(1);
-  });
+}
+
+if (require.main === module) {
+  startLocalServer();
+}
+
+module.exports = { app, server, io, initializeServices };

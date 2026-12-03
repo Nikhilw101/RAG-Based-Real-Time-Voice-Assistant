@@ -260,6 +260,27 @@ class MongoDBService {
     }
 
     /**
+     * Get only the ID and vector for every embedding.
+     * Used to warm the in-memory vector store from MongoDB without loading
+     * all chunk text at startup.
+     * @returns {Promise<Array<{_id: ObjectId, embedding: Array<number>}>>}
+     */
+    async getAllEmbeddingVectors() {
+        try {
+            const db = mongodbConnection.getDb();
+            const collection = db.collection(this.embeddingsCollection);
+
+            return await collection.find(
+                {},
+                { projection: { embedding: 1 } }
+            ).toArray();
+        } catch (error) {
+            logger.error(`Failed to get embedding vectors: ${error.message}`);
+            throw error;
+        }
+    }
+
+    /**
      * Get embedding by ID
      * @param {string} id - Embedding ID
      * @returns {Promise<Object|null>}

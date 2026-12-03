@@ -160,10 +160,12 @@ class DocumentController {
             // Get all embeddings
             const allEmbeddings = await mongodbService.getAllEmbeddings();
 
-            // Rebuild FAISS index (clear existing vectors)
+            // Rebuild the in-memory vector store from MongoDB. Do not call
+            // initialize() here: with VECTOR_STORE_SOURCE=mongodb it would
+            // reload the same vectors and then duplicate them below.
             faissService.vectors = [];
             faissService.ids = [];
-            await faissService.initialize();
+            faissService.isInitialized = true;
 
             // Add all embeddings back in batch
             const embeddingVectors = allEmbeddings.map(emb => emb.embedding);

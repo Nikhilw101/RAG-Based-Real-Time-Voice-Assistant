@@ -4,9 +4,7 @@
  */
 
 const voicePipelineService = require('../services/voicePipelineService');
-const whisperService = require('../services/whisperService');
-const geminiRagService = require('../services/geminiRagService');
-const elevenlabsService = require('../services/elevenlabsService');
+const groqWhisperService = require('../services/groqWhisperService');
 const logger = require('../utils/logger');
 
 /**
@@ -136,12 +134,12 @@ function setupVoiceSocket(io) {
           audioChunks = [];
 
           // Quick transcription
-          const transcribedText = await whisperService.transcribe(audioBuffer, {
-            language: 'en',
-            task: 'transcribe'
+          const transcription = await groqWhisperService.transcribe(audioBuffer, {
+            language: 'auto'
           });
 
-          if (transcribedText && transcribedText.trim().length > 0) {
+          const transcribedText = transcription.text || '';
+          if (transcribedText.trim().length > 0) {
             socket.emit('voice:stream:transcript', { text: transcribedText });
           }
         }

@@ -11,7 +11,13 @@ const logger = require('../utils/logger');
 class FaissService {
     constructor() {
         this.dimension = parseInt(process.env.EMBEDDING_DIMENSION) || 1024;
-        this.indexPath = process.env.FAISS_INDEX_PATH || './data/rag.index';
+        this.indexPath = process.env.FAISS_INDEX_PATH
+            ? path.resolve(process.env.FAISS_INDEX_PATH)
+            : path.resolve(__dirname, '..', 'data', 'rag.index');
+        // MongoDB is the default source so hosted instances rebuild their
+        // in-memory index from the database after restarts. Local databases
+        // without vectors fall back to data/rag.index automatically.
+        this.source = (process.env.VECTOR_STORE_SOURCE || 'mongodb').toLowerCase();
         this.vectors = []; // Float32Array
         this.ids = []; // String IDs
         this.isInitialized = false;
@@ -24,14 +30,37 @@ class FaissService {
         if (this.isInitialized) return;
 
         try {
-            logger.info('Initializing Vector Store...');
+            logger.info(`Initializing Vector Store (source: ${this.source})...`);
 
-            // Try to load existing index
-            try {
-                await this.loadIndex();
-                logger.info(`✅ Vector Store initialized with ${this.vectors.length} vectors`);
-            } catch (error) {
-                logger.warn('No existing index found, starting with empty store');
+            if (this.source === 'mongodb') {
+                // Recommended for hosted deployments: MongoDB is the source of
+                // truth, so vectors survive restarts and admin edits.
+                try {
+                    const loaded = await this.loadFromMongo();
+                    if (loaded > 0) {
+                        logger.info(`✅ Vector Store initialized with ${loaded} vectors from MongoDB`);
+                    } else {
+                        logger.warn('No vectors found in MongoDB; falling back to the index file');
+                        await this.loadIndex();
+                        logger.info(`✅ Vector Store initialized with ${this.vectors.length} vectors from file`);
+                    }
+                } catch (error) {
+                    logger.warn(`Could not load vectors from MongoDB: ${error.message}`);
+                    try {
+                        await this.loadIndex();
+                        logger.info(`✅ Vector Store initialized with ${this.vectors.length} vectors from file`);
+                    } catch (fileError) {
+                        logger.warn('No existing index file found, starting with empty store');
+                    }
+                }
+            } else {
+                // Try to load existing index file
+                try {
+                    await this.loadIndex();
+                    logger.info(`✅ Vector Store initialized with ${this.vectors.length} vectors`);
+                } catch (error) {
+                    logger.warn('No existing index found, starting with empty store');
+                }
             }
 
             this.isInitialized = true;
@@ -109,9 +138,41 @@ class FaissService {
     }
 
     /**
-     * Save index to disk
+     * Load embedding vectors from MongoDB into memory.
+     * MongoDB must already be connected (ragService connects first).
+     * @returns {Promise<number>} number of vectors loaded
+     */
+    async loadFromMongo() {
+        // Lazy require avoids a circular dependency at module load time.
+        const mongodbService = require('./mongodbService');
+        const rows = await mongodbService.getAllEmbeddingVectors();
+
+        this.vectors = [];
+        this.ids = [];
+
+        for (const row of rows) {
+            if (!Array.isArray(row.embedding) || row.embedding.length !== this.dimension) {
+                continue;
+            }
+            this.vectors.push(new Float32Array(row.embedding));
+            this.ids.push(row._id.toString());
+        }
+
+        return this.vectors.length;
+    }
+
+    /**
+     * Save index to disk.
+     *
+     * When MongoDB is the vector source, the index file is not needed and the
+     * filesystem may be read-only (Netlify Server). In that case this is a no-op.
      */
     async saveIndex() {
+        if (this.source === 'mongodb') {
+            logger.info('Vector store is backed by MongoDB; skipping index file write');
+            return;
+        }
+
         try {
             const data = {
                 dimension: this.dimension,
@@ -122,6 +183,12 @@ class FaissService {
             await fs.writeFile(this.indexPath, JSON.stringify(data));
             logger.info(`✅ Vector index saved to ${this.indexPath}`);
         } catch (error) {
+            if (error.code === 'EROFS' || error.code === 'EACCES' || error.code === 'EPERM') {
+                // Hosted filesystems are read-only; MongoDB remains the source
+                // of truth across instance restarts.
+                logger.warn(`Index file is read-only, skipping save: ${error.message}`);
+                return;
+            }
             logger.error(`Failed to save index: ${error.message}`);
             throw error;
         }
@@ -163,6 +230,7 @@ class FaissService {
         return {
             totalVectors: this.vectors.length,
             dimension: this.dimension,
+            source: this.source,
             isInitialized: this.isInitialized
         };
     }

@@ -5,7 +5,10 @@
 
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:3000/api/admin';
+// Same-origin by default so the admin panel works on Netlify. During local
+// development Vite proxies /api to the backend (see vite.config.js).
+const API_ROOT = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const API_BASE = `${API_ROOT}/api/admin`;
 
 const api = axios.create({
     baseURL: API_BASE,
