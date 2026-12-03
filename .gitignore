@@ -96,3 +96,6 @@ frontend_Module_EDI_VOICE_25/build/
 
 
 
+
+# Local Netlify folder
+.netlify
