@@ -10,6 +10,7 @@
 
 const axios = require('axios');
 const logger = require('../utils/logger');
+const { sanitizeForSpeech } = require('../utils/speechText');
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -106,10 +107,13 @@ class ElevenLabsService {
       const url = `/text-to-speech/${selectedVoiceId}`;
       const ttsStart = Date.now();
 
+      // Strip Markdown/emojis and expand acronyms so the voice reads cleanly.
+      const speechText = sanitizeForSpeech(text);
+
       // Optimized request data (minimal payload, emotional settings)
       // CRITICAL: For multilingual, ensure text is properly formatted
       const requestData = {
-        text: text.substring(0, 2000), // Reduced to 2000 for faster processing
+        text: speechText.substring(0, 2000), // Reduced to 2000 for faster processing
         model_id: ttsModel, // Use multilingual model for Hindi/Marathi
         voice_settings: {
           stability: langSettings.stability,
@@ -178,7 +182,7 @@ class ElevenLabsService {
       const url = `/text-to-speech/${voiceId}/stream`;
 
       const requestData = {
-        text: text.substring(0, 5000),
+        text: sanitizeForSpeech(text).substring(0, 5000),
         model_id: modelId,
         voice_settings: {
           stability,

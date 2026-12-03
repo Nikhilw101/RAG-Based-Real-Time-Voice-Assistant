@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, Square } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useAudio } from '../context/AudioContext';
 
 // ============================================================================
@@ -57,7 +59,13 @@ export default function ChatBubble({ message }) {
       className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
     >
       <div className={`max-w-[80%] ${isUser ? 'bg-blue-500 text-white' : 'bg-white text-gray-900 shadow-md'} rounded-2xl px-6 py-4`}>
-        <p className="text-sm leading-relaxed">{message.text}</p>
+        {isUser ? (
+          <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.text}</p>
+        ) : (
+          <div className="text-sm leading-relaxed chat-markdown">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown>
+          </div>
+        )}
         {!isUser && message.audio && (
           <div className="flex gap-2 mt-3">
             {/* Play/Pause Button */}
