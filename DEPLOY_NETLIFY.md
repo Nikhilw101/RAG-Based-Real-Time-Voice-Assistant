@@ -24,6 +24,11 @@ The only production changes are:
 3. Deploy with Netlify Server, which keeps the backend alive and supports
    WebSockets. This avoids serverless timeouts and the need to rewrite the app.
 
+> **Live deployment:** <https://vit-edi-voice-assistant.netlify.app>
+>
+> Netlify project: `vit-edi-voice-assistant` (team `aise360`). The repository
+> is linked for deploys on push to `main`.
+
 ---
 
 ## 1. Create a MongoDB Atlas database
@@ -283,6 +288,9 @@ socket.on('connect', () => console.log('connected', socket.id));
 - The vector index file is **not** written in production. Netlify's filesystem
   is read-only except `/tmp`, and MongoDB is the source of truth.
 - `data/rag.index` is bundled only as a fallback for `VECTOR_STORE_SOURCE=file`.
+- Netlify Server externalizes npm packages, so `netlify.toml` includes
+  `node_modules/**` in the server bundle. Without it the instance starts and
+  then fails with `Cannot find module 'express'`.
 
 ---
 
@@ -297,6 +305,8 @@ socket.on('connect', () => console.log('connected', socket.id));
 | Answers have no college context | Embeddings or documents are missing, or `EMBEDDING_MODEL` / `EMBEDDING_DIMENSION` changed after indexing. Re-run `node scripts/indexAdminDataToRAG.js`. |
 | Admin login works but expires immediately after redeploy | `ADMIN_TOKEN_SECRET` changed or is not set. Set one stable value in Netlify. |
 | `/api/*` returns 404 | Netlify Server did not start. Check the deploy log for the entry file, Node version, and top-level initialization errors. |
+| `Cannot find module 'express'` | The server bundle has no `node_modules`. Keep `includedFiles = ["data/rag.index", "node_modules/**"]` in `[server]`. |
+| Atlas `SSL alert number 80` / TLS internal error | Netlify's IP is not allowlisted in Atlas. Add `0.0.0.0/0` under Network Access. |
 | WebSocket fails, HTTP works | Confirm `/socket.io*` is routed to the server and the client connects to the site origin. On Free/Personal plans only one server instance runs, so no sticky-session issue. |
 | First request after idle is slow | Expected scale-to-zero cold start; vectors reload from MongoDB. |
 | Admin edits disappear after idle | Check `VECTOR_STORE_SOURCE=mongodb`; with `file`, edits only live in memory / the read-only bundle. |
