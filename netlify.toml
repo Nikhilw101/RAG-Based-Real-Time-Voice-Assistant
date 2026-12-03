@@ -10,11 +10,13 @@
   NODE_VERSION = "24"
 
 [server]
-  # Only used when VECTOR_STORE_SOURCE=file. With VECTOR_STORE_SOURCE=mongodb
-  # (recommended) vectors are loaded from MongoDB at instance startup.
+  # Netlify Server bundles the entry file but leaves npm packages external, so
+  # the server bundle must carry node_modules for `require('express')` etc. to
+  # resolve at runtime. `data/rag.index` is only a fallback for
+  # VECTOR_STORE_SOURCE=file; MongoDB is the default source.
   #
   # Paths in netlify.toml are relative to the project's base directory.
-  includedFiles = ["data/rag.index"]
+  includedFiles = ["data/rag.index", "node_modules/**"]
 
 # Netlify Server (Early Access) runs the Express + Socket.IO backend as a
 # long-lived process. Route configuration lives in netlify/server/index.mjs so
