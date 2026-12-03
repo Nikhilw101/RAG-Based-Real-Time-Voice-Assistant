@@ -195,6 +195,21 @@ The server scales to zero when idle. On the next request, the instance starts
 and loads vectors from MongoDB. The first request after idle is slower
 (cold start); later requests are fast.
 
+### Netlify limits that affect this app
+
+- **20 seconds to send response headers.** A cold start plus a full
+  speech → RAG → speech request must fit in that window. This app answers in a
+  few seconds once warm; a very large vector set makes startup slower. Keep the
+  dataset in the thousands of chunks, not millions.
+- **30-minute request/WebSocket limit** (2 hours on Pro+). Long voice sessions
+  are closed by Netlify. The frontend reconnects automatically; for very long
+  sessions, start a new one after a reconnect.
+- **Outbound connections close after 60 idle seconds.** The MongoDB pool is
+  configured with a 30-second idle timeout, so it closes idle sockets itself
+  instead of handing out a dead one.
+- **Early Access requires a credit-based plan.** Free/Personal works but runs a
+  single instance.
+
 ---
 
 ## 4. Verify the deployment
@@ -286,6 +301,10 @@ socket.on('connect', () => console.log('connected', socket.id));
 | First request after idle is slow | Expected scale-to-zero cold start; vectors reload from MongoDB. |
 | Admin edits disappear after idle | Check `VECTOR_STORE_SOURCE=mongodb`; with `file`, edits only live in memory / the read-only bundle. |
 | `pdf-parse`/`tiktoken` errors | Both are loaded lazily with fallbacks and are only needed for document upload or token counting. |
+| 500 from chat: `model_not_found` / 404 | Groq retired `GROQ_LLM_MODEL`. List available models with `curl https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_API_KEY"` and set a current one (`openai/gpt-oss-120b` by default). |
+| `502 Bad Gateway` on the first request | Cold start took longer than the 20-second header timeout. Retry once; if it persists, reduce startup work or vector count. |
+| ElevenLabs `paid_plan_required` / 402 | The account is on the free tier and that voice is a library voice. The app's default voice (`EXAVITQu4vr4xnSDxMaL`, "Sarah") is a premade voice and works on free tier. |
+| WebSocket disconnects after ~30 minutes | Netlify closes long-lived connections at the request-duration limit. The client reconnects; this is expected. |
 
 ---
 
