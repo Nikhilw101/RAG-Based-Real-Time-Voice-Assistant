@@ -26,8 +26,15 @@ The only production changes are:
 
 > **Live deployment:** <https://vit-edi-voice-assistant.netlify.app>
 >
-> Netlify project: `vit-edi-voice-assistant` (team `aise360`). The repository
-> is linked for deploys on push to `main`.
+> Netlify project: `vit-edi-voice-assistant` (team `aise360`). The repository is
+> linked via the Netlify API; builds are triggered with
+> `netlify deploy --prod --trigger`. Automatic deploys on push require the repo
+> owner to approve the Netlify GitHub App for this repository.
+>
+> ```bash
+> npm test                       # backend smoke + speech tests
+> netlify deploy --prod --trigger --message "describe the change"
+> ```
 
 ---
 
