@@ -15,6 +15,21 @@ const logger = require('../utils/logger');
 
 class VoicePipelineService {
   /**
+   * Synthesize speech without failing the whole pipeline. The answer text is
+   * the important part; if TTS is unavailable (bad key, quota, outage) we still
+   * return the answer and report the reason alongside it.
+   */
+  async _synthesize(answer, language) {
+    try {
+      const audio = await elevenlabsService.textToSpeech(answer, { language });
+      return { audio, audioFormat: 'audio/mpeg', ttsError: null };
+    } catch (error) {
+      logger.warn(`🔇 TTS unavailable, returning text only: ${error.message}`);
+      return { audio: null, audioFormat: null, ttsError: error.message };
+    }
+  }
+
+  /**
    * Process complete voice pipeline
    */
   async processVoicePipeline(audioBuffer, options = {}) {
@@ -50,22 +65,22 @@ class VoicePipelineService {
       timings.rag = Date.now() - ragStart;
       logger.info('✅ RAG response generated');
 
-      // 4. Text-to-Speech
+      // 4. Text-to-Speech (best effort — the answer is still returned if this fails)
       logger.info('🔊 Step 4: Generating speech...');
       const ttsStart = Date.now();
-      const audio = await elevenlabsService.textToSpeech(ragResult.answer, {
-        language: detectedLang
-      });
+      const speech = await this._synthesize(ragResult.answer, detectedLang);
       timings.tts = Date.now() - ttsStart;
-      logger.info('✅ Speech generated');
+      if (speech.audio) logger.info('✅ Speech generated');
+      else logger.warn('⚠️ Continuing without speech audio');
 
       const totalTime = Date.now() - pipelineStart;
 
       return {
         transcribedText,
         geminiResponse: ragResult.answer, // Keep key for frontend compatibility
-        audio,
-        audioFormat: 'audio/mpeg',
+        audio: speech.audio,
+        audioFormat: speech.audioFormat,
+        ttsError: speech.ttsError,
         language: detectedLang,
         sources: ragResult.sources,
         pipeline: {
@@ -96,15 +111,14 @@ class VoicePipelineService {
       // 2. Vector RAG
       const ragResult = await ragService.generateResponse(text, detectedLang);
 
-      // 3. Text-to-Speech
-      const audio = await elevenlabsService.textToSpeech(ragResult.answer, {
-        language: detectedLang
-      });
+      // 3. Text-to-Speech (best effort — the answer is still returned if this fails)
+      const speech = await this._synthesize(ragResult.answer, detectedLang);
 
       return {
         geminiResponse: ragResult.answer,
-        audio,
-        audioFormat: 'audio/mpeg',
+        audio: speech.audio,
+        audioFormat: speech.audioFormat,
+        ttsError: speech.ttsError,
         language: detectedLang,
         sources: ragResult.sources,
         pipeline: {

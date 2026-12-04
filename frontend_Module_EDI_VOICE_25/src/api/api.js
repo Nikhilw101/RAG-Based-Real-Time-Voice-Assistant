@@ -273,6 +273,7 @@ export const processVoice = async (audioFile) => {
       response: data.response || '',
       audio: data.audio || '',
       audioFormat: data.audioFormat || 'audio/mpeg',
+      ttsError: data.ttsError || null,
       language: data.language || 'en',
       pipeline: data.pipeline || {}
     };
@@ -345,6 +346,7 @@ export const processText = async (text) => {
       response: data.response || '',
       audio: data.audio || '',
       audioFormat: data.audioFormat || 'audio/mpeg',
+      ttsError: data.ttsError || null,
     };
   } catch (error) {
     console.error('Text processing error:', error);

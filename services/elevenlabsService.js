@@ -41,13 +41,67 @@ class ElevenLabsService {
     // Create axios instance with optimized defaults
     this.axiosInstance = axios.create({
       baseURL: this.baseURL,
-      timeout: 0, // No timeout - allow long audio generation
+      // Bounded so a hung ElevenLabs call cannot stall the whole request.
+      timeout: 45000,
       headers: {
         'Accept': 'audio/mpeg',
         'Content-Type': 'application/json',
         'xi-api-key': this.apiKey
       }
     });
+  }
+
+  /**
+   * Turn an axios failure into a readable detail string. ElevenLabs returns a
+   * JSON body even for audio requests, and with `responseType: 'arraybuffer'`
+   * that body arrives as a Buffer.
+   */
+  _describeError(error) {
+    const data = error.response?.data;
+    if (!data) return error.message;
+
+    let text;
+    if (Buffer.isBuffer(data)) text = data.toString('utf8');
+    else if (typeof data === 'string') text = data;
+    else text = JSON.stringify(data);
+
+    try {
+      const parsed = JSON.parse(text);
+      const detail = parsed.detail;
+      if (detail && typeof detail === 'object') {
+        return [detail.status, detail.message].filter(Boolean).join(': ') || text;
+      }
+      return detail || parsed.message || text;
+    } catch {
+      return text;
+    }
+  }
+
+  /**
+   * Map the HTTP status and body into something a human can act on.
+   */
+  _friendlyMessage(status, detail = '') {
+    const text = String(detail).toLowerCase();
+
+    if (text.includes('quota_exceeded') || text.includes('quota exceeded')) {
+      return 'the ElevenLabs character quota is used up — it resets with the monthly cycle or after upgrading the plan';
+    }
+    if (status === 401) {
+      return 'ElevenLabs rejected the API key (401). Check that ELEVENLABS_API_KEY is current and has the text_to_speech permission';
+    }
+    if (status === 403) {
+      return 'this API key is not allowed to use that voice or model (403)';
+    }
+    if (status === 422) {
+      return `ElevenLabs rejected the request (422): ${detail}`;
+    }
+    if (status === 429) {
+      return 'ElevenLabs rate limit hit (429) — retry in a moment';
+    }
+    if (status >= 500) {
+      return `ElevenLabs had a server error (${status}) — retry in a moment`;
+    }
+    return detail || `request failed with status ${status || 'unknown'}`;
   }
 
   /**
@@ -154,11 +208,20 @@ class ElevenLabsService {
 
       return audioBuffer;
     } catch (error) {
-      logger.error(`ElevenLabs error: ${error.message}`);
-      if (error.response) {
-        logger.error(`API response: ${JSON.stringify(error.response.data)}`);
-      }
-      throw new Error(`ElevenLabs TTS failed: ${error.message}`);
+      const status = error.response?.status;
+      const detail = this._describeError(error);
+      const friendly = this._friendlyMessage(status, detail);
+
+      logger.error(`ElevenLabs TTS failed: ${friendly}`, {
+        status: status || null,
+        detail
+      });
+
+      const wrapped = new Error(friendly);
+      wrapped.status = status;
+      wrapped.detail = detail;
+      wrapped.isTtsError = true;
+      throw wrapped;
     }
   }
 

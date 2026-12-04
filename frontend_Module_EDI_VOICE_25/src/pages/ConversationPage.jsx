@@ -152,6 +152,7 @@ export default function ConversationPage() {
         text: result.response || '',
         audio: result.audio || null,
         audioFormat: result.audioFormat || 'audio/mpeg',
+        ttsError: result.ttsError || null,
         timestamp: Date.now(),
       };
       pushMessage(aiMessage);
@@ -278,6 +279,7 @@ export default function ConversationPage() {
         text: result.response || '',
         audio: result.audio || null,
         audioFormat: result.audioFormat || 'audio/mpeg',
+        ttsError: result.ttsError || null,
         timestamp: Date.now(),
       };
       pushMessage(aiMessage);

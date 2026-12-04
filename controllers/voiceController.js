@@ -131,7 +131,8 @@ class VoiceController {
         language: result.language || 'en',
         transcriptLength: result.transcribedText?.length || 0,
         responseLength: result.geminiResponse?.length || 0,
-        audioSize: `${(result.audio.length / 1024).toFixed(2)} KB`,
+        audioSize: result.audio ? `${(result.audio.length / 1024).toFixed(2)} KB` : 'none (text only)',
+        ttsError: result.ttsError || null,
         audioSource: 'ElevenLabs API (Free Tier)',
         pipeline: result.pipeline || {},
         flow: 'Groq Whisper (STT) → Gemini RAG (Search + Response) → ElevenLabs (TTS)'
@@ -142,8 +143,9 @@ class VoiceController {
         data: {
           transcribedText: result.transcribedText,
           response: result.geminiResponse,
-          audio: result.audio.toString('base64'),
-          audioFormat: result.audioFormat,
+          audio: result.audio ? result.audio.toString('base64') : null,
+          audioFormat: result.audioFormat || 'audio/mpeg',
+          ttsError: result.ttsError || null,
           language: result.language || 'en',
           pipeline: {
             whisper: result.pipeline?.whisper || '✅ Complete',
@@ -194,8 +196,9 @@ class VoiceController {
         success: true,
         data: {
           response: result.geminiResponse,
-          audio: result.audio.toString('base64'),
-          audioFormat: result.audioFormat
+          audio: result.audio ? result.audio.toString('base64') : null,
+          audioFormat: result.audioFormat || 'audio/mpeg',
+          ttsError: result.ttsError || null
         }
       });
     } catch (error) {

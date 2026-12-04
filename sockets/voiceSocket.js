@@ -76,8 +76,9 @@ function setupVoiceSocket(io) {
           success: true,
           transcribedText: result.transcribedText,
           response: result.geminiResponse,
-          audio: result.audio.toString('base64'),
-          audioFormat: result.audioFormat
+          audio: result.audio ? result.audio.toString('base64') : null,
+          audioFormat: result.audioFormat,
+          ttsError: result.ttsError || null
         });
       } catch (error) {
         logger.error(`WebSocket voice processing error: ${error.message}`);
@@ -105,8 +106,9 @@ function setupVoiceSocket(io) {
         socket.emit('voice:response', {
           success: true,
           response: result.geminiResponse,
-          audio: result.audio.toString('base64'),
-          audioFormat: result.audioFormat
+          audio: result.audio ? result.audio.toString('base64') : null,
+          audioFormat: result.audioFormat,
+          ttsError: result.ttsError || null
         });
       } catch (error) {
         logger.error(`WebSocket text processing error: ${error.message}`);
@@ -158,8 +160,9 @@ function setupVoiceSocket(io) {
             success: true,
             transcribedText: result.transcribedText,
             response: result.geminiResponse,
-            audio: result.audio.toString('base64'),
-            audioFormat: result.audioFormat
+            audio: result.audio ? result.audio.toString('base64') : null,
+            audioFormat: result.audioFormat,
+            ttsError: result.ttsError || null
           });
         }
         audioChunks = [];
