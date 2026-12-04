@@ -102,7 +102,7 @@ const Login = () => {
                         </Button>
 
                         <Typography variant="caption" color="text.secondary" display="block" textAlign="center">
-                            Test credentials: admin / admin123
+                            Sign in with your administrator credentials.
                         </Typography>
                     </form>
                 </Paper>
