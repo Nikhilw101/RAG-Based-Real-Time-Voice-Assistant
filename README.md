@@ -95,6 +95,10 @@ npm run dev
 The Vite dev server proxies `/api` and `/socket.io` to `http://localhost:3000`,
 so no API URL needs to be configured. See `frontend_Module_EDI_VOICE_25/.env.example`.
 
+The production site runs at
+<https://vit-edi-voice-assistant.netlify.app>. The Android app (Capacitor
+wrapper, calls the deployed API) is documented in [`ANDROID_APK.md`](ANDROID_APK.md).
+
 ### 3. Prepare Dataset & Database
 
 1. **MongoDB**: Ensure MongoDB is running locally (or use a MongoDB Atlas URI) and update `MONGODB_URI` in `.env`

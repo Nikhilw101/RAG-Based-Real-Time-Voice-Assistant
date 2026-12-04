@@ -40,7 +40,12 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+      <header
+        className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl"
+        // Capacitor pads the window on older WebViews (env() then resolves to 0)
+        // and passes the insets through as CSS variables on newer ones.
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
           <button
             onClick={() => setCurrentPage('landing')}

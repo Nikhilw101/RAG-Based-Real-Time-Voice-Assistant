@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VIT Pune Assistant</string>
+    <string name="title_activity_main">VIT Pune Assistant</string>
+    <string name="package_name">edu.vitpune.voiceassistant</string>
+    <string name="custom_url_scheme">edu.vitpune.voiceassistant</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "appId": "edu.vitpune.voiceassistant",
+  "appName": "VIT Pune Assistant",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

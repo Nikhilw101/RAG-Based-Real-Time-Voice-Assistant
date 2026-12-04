@@ -35,7 +35,10 @@ export default function HistoryPage() {
   const ordered = [...conversations].reverse();
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] bg-gradient-to-b from-vit-50/60 via-white to-white">
+    <div
+      className="min-h-[calc(100dvh-4rem)] bg-gradient-to-b from-vit-50/60 via-white to-white"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+    >
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="flex items-start justify-between gap-4">
           <div>

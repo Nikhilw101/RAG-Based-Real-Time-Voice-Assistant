@@ -53,7 +53,13 @@ export default function LandingPage() {
   const { setCurrentPage } = React.useContext(ConversationContext);
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-vit-950 text-white aurora">
+    <div
+      className="relative min-h-dvh overflow-hidden bg-vit-950 text-white aurora"
+      style={{
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+      }}
+    >
       <div className="absolute inset-0 bg-grid-dark opacity-70" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/5 to-transparent" />
       <div className="pointer-events-none absolute -left-32 top-1/3 h-72 w-72 rounded-full bg-vit-500/20 blur-3xl" />

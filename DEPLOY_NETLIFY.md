@@ -168,7 +168,7 @@ the **Functions** scope (the server reads them through `process.env`):
 | `ADMIN_USERNAME` | `admin` | Yes |
 | `ADMIN_PASSWORD` | a strong password | Yes |
 | `ADMIN_TOKEN_SECRET` | a long random string | Yes |
-| `CORS_ORIGIN` | `https://your-site.netlify.app` | No |
+| `CORS_ORIGIN` | `https://your-site.netlify.app,https://localhost,capacitor://localhost` | No |
 | `NODE_ENV` | `production` | No |
 
 Notes:
@@ -179,9 +179,19 @@ Notes:
   ```bash
   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
   ```
-- `CORS_ORIGIN` is not needed for same-origin requests. Set it only if you call
-  the API from another domain.
-- The frontend needs no environment variables; it calls the same origin.
+- `CORS_ORIGIN` is not needed for same-origin web traffic. Set it when the API
+  is called from another origin — in particular the Android app, whose WebView
+  origin is `https://localhost`:
+
+  ```bash
+  netlify env:set CORS_ORIGIN "https://your-site.netlify.app,https://localhost,capacitor://localhost"
+  ```
+
+  If it is unset the server falls back to `*`. When it is set, every origin
+  that must call the API has to appear in the list; anything else receives the
+  first entry back as `Access-Control-Allow-Origin` and the browser rejects it.
+- The frontend needs no environment variables; it calls the same origin. The
+  Android build reads the deployed site URL from `src/config/env.js`.
 - Environment values are captured at deploy time. Redeploy after changing them.
 
 ### 3.4 Netlify Server (Early Access)

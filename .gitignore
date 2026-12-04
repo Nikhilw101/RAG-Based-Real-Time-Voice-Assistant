@@ -99,3 +99,10 @@ frontend_Module_EDI_VOICE_25/build/
 
 # Local Netlify folder
 .netlify
+
+# Android build output
+release/
+*.apk
+*.aab
+frontend_Module_EDI_VOICE_25/android/app/build/
+frontend_Module_EDI_VOICE_25/android/build/

@@ -312,7 +312,13 @@ export default function ConversationPage() {
   const isBusy = isProcessing || isRecording;
 
   return (
-    <div className="flex h-[calc(100dvh-4rem)] flex-col bg-gradient-to-b from-vit-50/60 via-white to-white">
+    <div
+      className="flex flex-col bg-gradient-to-b from-vit-50/60 via-white to-white"
+      style={{
+        // The sticky header occupies 4rem plus the device safe-area inset.
+        height: 'calc(100dvh - 4rem - env(safe-area-inset-top, 0px))',
+      }}
+    >
       {/* Messages */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto w-full max-w-3xl px-3 py-6 sm:px-6 sm:py-8">
