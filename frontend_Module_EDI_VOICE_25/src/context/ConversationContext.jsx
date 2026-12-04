@@ -7,8 +7,15 @@ import { api } from '../api/api';
 
 const ConversationContext = React.createContext();
 
+const PAGES = ['landing', 'conversation', 'history', 'admin'];
+
+function pageFromLocation() {
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  return PAGES.includes(hash) ? hash : 'landing';
+}
+
 export function ConversationProvider({ children }) {
-  const [currentPage, setCurrentPage] = useState('landing');
+  const [currentPage, setCurrentPageState] = useState(pageFromLocation);
   const [isConnected, setIsConnected] = useState(false);
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
@@ -47,6 +54,34 @@ export function ConversationProvider({ children }) {
       lowBandwidth: false
     };
   });
+
+  // Keep the address bar in sync so links and the back button work.
+  useEffect(() => {
+    const sync = () => setCurrentPageState(pageFromLocation());
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
+  }, []);
+
+  const setCurrentPage = (page) => {
+    setCurrentPageState(page);
+    if (page === 'landing') {
+      if (window.location.hash) {
+        window.history.pushState(
+          { page },
+          '',
+          window.location.pathname + window.location.search
+        );
+      }
+      return;
+    }
+    if (window.location.hash.replace(/^#\/?/, '') !== page) {
+      window.location.hash = page;
+    }
+  };
 
   // Save settings to localStorage whenever they change
   // Only save if language is valid to prevent issues
@@ -93,6 +128,15 @@ export function ConversationProvider({ children }) {
     }
   };
 
+  const clearConversations = () => {
+    setConversations([]);
+    try {
+      localStorage.removeItem('voice_ai_conversations');
+    } catch (error) {
+      console.warn('Could not clear saved conversations:', error);
+    }
+  };
+
   return (
     <ConversationContext.Provider value={{
       currentPage,
@@ -101,6 +145,7 @@ export function ConversationProvider({ children }) {
       setIsConnected,
       conversations,
       saveConversation,
+      clearConversations,
       currentConversation,
       setCurrentConversation,
       settings,

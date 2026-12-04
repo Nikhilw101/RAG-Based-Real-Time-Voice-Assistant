@@ -1,42 +1,55 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause, Square } from 'lucide-react';
+import { Play, Pause, Square, Volume2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useAudio } from '../context/AudioContext';
+import ConversationContext from '../context/ConversationContext';
+import { BrandMark } from './Brand';
 
 // ============================================================================
 // CHAT BUBBLE
 // ============================================================================
 
+function formatTime(timestamp) {
+  if (!timestamp) return '';
+  return new Date(timestamp).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 export default function ChatBubble({ message }) {
   const isUser = message.type === 'user';
-  const { playAudio, pauseAudio, resumeAudio, stopAudio, currentMessageId, isPlaying, isPaused } = useAudio();
+  const {
+    playAudio,
+    pauseAudio,
+    resumeAudio,
+    stopAudio,
+    currentMessageId,
+    isPlaying,
+    isPaused,
+  } = useAudio();
+  const { settings } = React.useContext(ConversationContext);
 
-  // Generate unique message ID
   const messageId = `${message.timestamp}-${message.type}`;
   const isThisPlaying = currentMessageId === messageId && isPlaying;
   const isThisPaused = currentMessageId === messageId && isPaused;
+  const isActive = isThisPlaying || isThisPaused;
 
   const handlePlayPause = async () => {
-    if (!message.audio) {
-      console.warn('No audio available');
-      return;
-    }
+    if (!message.audio) return;
 
     try {
       if (isThisPlaying) {
-        // Pause current audio
         pauseAudio();
       } else if (isThisPaused) {
-        // Resume paused audio
         await resumeAudio();
       } else {
-        // Play new audio (will auto-stop any other playing audio)
         const format = message.audioFormat
-          ? (message.audioFormat.includes('/')
+          ? message.audioFormat.includes('/')
             ? message.audioFormat.split('/')[1]
-            : message.audioFormat.replace('audio/', ''))
+            : message.audioFormat.replace('audio/', '')
           : 'mpeg';
 
         await playAudio(message.audio, format, messageId);
@@ -47,59 +60,115 @@ export default function ChatBubble({ message }) {
   };
 
   const handleStop = () => {
-    if (isThisPlaying || isThisPaused) {
-      stopAudio();
-    }
+    if (isActive) stopAudio();
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className={`flex w-full items-start gap-2.5 ${
+        isUser ? 'justify-end' : 'justify-start'
+      }`}
     >
-      <div className={`max-w-[80%] ${isUser ? 'bg-blue-500 text-white' : 'bg-white text-gray-900 shadow-md'} rounded-2xl px-6 py-4`}>
-        {isUser ? (
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.text}</p>
-        ) : (
-          <div className="text-sm leading-relaxed chat-markdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown>
-          </div>
-        )}
-        {!isUser && message.audio && (
-          <div className="flex gap-2 mt-3">
-            {/* Play/Pause Button */}
-            <button
-              onClick={handlePlayPause}
-              className={`p-2 rounded-lg transition-colors ${isThisPlaying || isThisPaused
-                  ? 'bg-blue-100 hover:bg-blue-200'
-                  : 'hover:bg-gray-100'
-                }`}
-              aria-label={isThisPlaying ? 'Pause audio' : isThisPaused ? 'Resume audio' : 'Play audio'}
-              title={isThisPlaying ? 'Pause' : isThisPaused ? 'Resume' : 'Play'}
-            >
-              {isThisPlaying ? (
-                <Pause className="w-4 h-4 text-blue-600" />
-              ) : (
-                <Play className="w-4 h-4 text-gray-600" />
-              )}
-            </button>
+      {!isUser && (
+        <BrandMark className="mt-1 hidden h-8 w-8 shrink-0 sm:block" />
+      )}
 
-            {/* Stop Button (only show when playing or paused) */}
-            {(isThisPlaying || isThisPaused) && (
-              <button
-                onClick={handleStop}
-                className="p-2 rounded-lg transition-colors bg-red-100 hover:bg-red-200"
-                aria-label="Stop audio"
-                title="Stop"
-              >
-                <Square className="w-4 h-4 text-red-600" />
-              </button>
-            )}
+      <div
+        className={`group relative max-w-[85%] sm:max-w-[78%] ${
+          isUser
+            ? 'rounded-2xl rounded-br-md bg-gradient-to-br from-vit-600 to-vit-500 px-4 py-3 text-white shadow-sm shadow-vit-600/20 sm:px-5'
+            : 'rounded-2xl rounded-bl-md border border-slate-200/90 bg-white px-4 py-3.5 text-ink shadow-card sm:px-5'
+        }`}
+      >
+        {isUser ? (
+          <p className="prose-safe whitespace-pre-wrap text-[0.925rem] leading-relaxed">
+            {message.text}
+          </p>
+        ) : (
+          <div className="chat-markdown prose-safe">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {message.text}
+            </ReactMarkdown>
           </div>
         )}
+
+        <div
+          className={`mt-2 flex items-center gap-2 ${
+            isUser ? 'justify-end text-white/70' : 'justify-between text-slate-400'
+          }`}
+        >
+          {settings.showSubtitles && (
+            <span className="text-[10px] font-medium tabular-nums">
+              {formatTime(message.timestamp)}
+            </span>
+          )}
+          {!settings.showSubtitles && <span aria-hidden="true" />}
+
+          {!isUser && message.audio && (
+            <div className="flex items-center gap-1">
+              <button
+                onClick={handlePlayPause}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-vit-600 text-white'
+                    : 'bg-vit-50 text-vit-700 hover:bg-vit-100'
+                }`}
+                aria-label={
+                  isThisPlaying
+                    ? 'Pause answer'
+                    : isThisPaused
+                      ? 'Resume answer'
+                      : 'Listen to answer'
+                }
+              >
+                {isThisPlaying ? (
+                  <Pause className="h-3 w-3" />
+                ) : (
+                  <Play className="h-3 w-3" />
+                )}
+                {isThisPlaying ? 'Pause' : isThisPaused ? 'Resume' : 'Listen'}
+              </button>
+
+              {isActive && (
+                <>
+                  <span className="flex items-end gap-0.5" aria-hidden="true">
+                    {[2, 4, 3, 5, 3].map((h, i) => (
+                      <span
+                        key={i}
+                        className="w-0.5 animate-blink rounded-full bg-vit-400"
+                        style={{
+                          height: `${h * 2}px`,
+                          animationDelay: `${i * 110}ms`,
+                        }}
+                      />
+                    ))}
+                  </span>
+                  <button
+                    onClick={handleStop}
+                    className="rounded-full bg-red-50 p-1.5 text-red-600 transition-colors hover:bg-red-100"
+                    aria-label="Stop audio"
+                  >
+                    <Square className="h-3 w-3" />
+                  </button>
+                </>
+              )}
+
+              {!isActive && (
+                <Volume2 className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+              )}
+            </div>
+          )}
+        </div>
       </div>
+
+      {isUser && (
+        <span className="mt-1 hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-600 sm:flex">
+          You
+        </span>
+      )}
     </motion.div>
   );
 }
-

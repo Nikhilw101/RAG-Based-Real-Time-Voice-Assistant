@@ -12,10 +12,11 @@
 // ============================================================================
 
 import axios from 'axios';
+import { API_BASE_URL } from '../config/env';
 
-// Base URL for API endpoints. Empty string means "same origin".
-// The trailing slash is removed so paths do not become //api/...
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+// Base URL for API endpoints. Empty string means "same origin" on the web;
+// the packaged mobile app resolves this to the deployed Netlify API.
+const BASE_URL = API_BASE_URL;
 
 // API Endpoints
 export const API_ENDPOINTS = {

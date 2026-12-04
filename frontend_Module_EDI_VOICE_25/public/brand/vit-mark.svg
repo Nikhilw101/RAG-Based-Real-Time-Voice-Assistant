@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VIT Pune">
+  <defs>
+    <linearGradient id="vitMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f83fb" />
+      <stop offset="55%" stop-color="#0b5cbf" />
+      <stop offset="100%" stop-color="#083a7a" />
+    </linearGradient>
+  </defs>
+  <path d="M5 6h18l11 32L45 12h14L42 58H27L5 6z" fill="url(#vitMark)" />
+  <circle cx="51" cy="17" r="5" fill="#e11d2e" />
+</svg>

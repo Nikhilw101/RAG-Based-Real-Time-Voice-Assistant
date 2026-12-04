@@ -1,125 +1,199 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { History, Info, Sparkles, Trash2, Volume2, X } from 'lucide-react';
 import ConversationContext from '../context/ConversationContext';
+import { BrandMark } from './Brand';
 
 // ============================================================================
 // SETTINGS DRAWER
 // ============================================================================
 
-export default function SettingsDrawer({ onClose }) {
-  const { settings, setSettings } = React.useContext(ConversationContext);
-  const [localSettings, setLocalSettings] = useState(settings);
-
-  // Default voices (ElevenLabs free tier voice)
-  const defaultVoices = [
-    { voiceId: 'EXAVITQu4vr4xnSDxMaL', displayName: 'Default Voice (ElevenLabs)' },
-  ];
-
-  const handleSave = () => {
-    setSettings(localSettings);
-    onClose();
-  };
-
+function Toggle({ checked, onChange, label, description }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6"
-        onClick={(e) => e.stopPropagation()}
+    <div className="flex items-start justify-between gap-4 py-4">
+      <div>
+        <p className="text-sm font-semibold text-slate-800">{label}</p>
+        {description && (
+          <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+            {description}
+          </p>
+        )}
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={() => onChange(!checked)}
+        className={`relative mt-1 h-6 w-11 shrink-0 rounded-full transition-colors ${
+          checked ? 'bg-vit-600' : 'bg-slate-300'
+        }`}
       >
-        <h2 className="text-2xl font-semibold mb-6 text-gray-900">Settings</h2>
-        
-        <div className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Language</label>
-            <select
-              value={localSettings.language}
-              onChange={(e) => setLocalSettings({...localSettings, language: e.target.value})}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              <option value="en-US">English (US)</option>
-              <option value="en-GB">English (UK)</option>
-              <option value="es-ES">Spanish</option>
-              <option value="fr-FR">French</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Voice</label>
-            <select
-              value={localSettings.voiceId || 'EXAVITQu4vr4xnSDxMaL'}
-              onChange={(e) => setLocalSettings({...localSettings, voiceId: e.target.value})}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              {defaultVoices.map((voice) => (
-                <option key={voice.voiceId} value={voice.voiceId}>
-                  {voice.displayName || voice.voiceId}
-                </option>
-              ))}
-            </select>
-            <p className="text-xs text-gray-500 mt-1">Using ElevenLabs free tier voice</p>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Speed: {localSettings.speed.toFixed(1)}x
-            </label>
-            <input
-              type="range"
-              min="0.5"
-              max="2"
-              step="0.1"
-              value={localSettings.speed}
-              onChange={(e) => setLocalSettings({...localSettings, speed: parseFloat(e.target.value)})}
-              className="w-full"
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Auto-play responses</span>
-            <button
-              onClick={() => setLocalSettings({...localSettings, autoPlay: !localSettings.autoPlay})}
-              className={`w-12 h-6 rounded-full transition-colors ${localSettings.autoPlay ? 'bg-blue-500' : 'bg-gray-300'}`}
-            >
-              <div className={`w-5 h-5 bg-white rounded-full shadow-md transform transition-transform ${localSettings.autoPlay ? 'translate-x-6' : 'translate-x-1'}`} />
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Show subtitles</span>
-            <button
-              onClick={() => setLocalSettings({...localSettings, showSubtitles: !localSettings.showSubtitles})}
-              className={`w-12 h-6 rounded-full transition-colors ${localSettings.showSubtitles ? 'bg-blue-500' : 'bg-gray-300'}`}
-            >
-              <div className={`w-5 h-5 bg-white rounded-full shadow-md transform transition-transform ${localSettings.showSubtitles ? 'translate-x-6' : 'translate-x-1'}`} />
-            </button>
-          </div>
-        </div>
-
-        <div className="flex gap-3 mt-8">
-          <button
-            onClick={onClose}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleSave}
-            className="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
-          >
-            Save
-          </button>
-        </div>
-      </motion.div>
-    </motion.div>
+        <span
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+            checked ? 'translate-x-[22px]' : 'translate-x-0.5'
+          }`}
+        />
+      </button>
+    </div>
   );
 }
 
+export default function SettingsDrawer({ onClose }) {
+  const { settings, setSettings, clearConversations, conversations } =
+    React.useContext(ConversationContext);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  const handleClear = () => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    clearConversations();
+    setConfirmClear(false);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      <motion.aside
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+        className="relative flex h-full w-full sm:max-w-sm flex-col bg-white shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Settings"
+      >
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <div>
+            <h2 className="text-lg font-bold text-ink">Settings</h2>
+            <p className="text-xs text-slate-500">Personalise your assistant</p>
+          </div>
+          <button
+            onClick={onClose}
+            className="rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+            aria-label="Close settings"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-5 py-2">
+          <section>
+            <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Playback
+            </p>
+            <Toggle
+              label="Auto-play answers"
+              description="Speak each answer as soon as it arrives."
+              checked={settings.autoPlay}
+              onChange={(value) => setSettings({ ...settings, autoPlay: value })}
+            />
+            <Toggle
+              label="Show timestamps"
+              description="Display the time under each message."
+              checked={settings.showSubtitles}
+              onChange={(value) =>
+                setSettings({ ...settings, showSubtitles: value })
+              }
+            />
+          </section>
+
+          <section className="mt-4 border-t border-slate-100 pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Voice & language
+            </p>
+            <div className="mt-3 space-y-2.5">
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-3">
+                <Volume2 className="h-4 w-4 shrink-0 text-vit-600" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">Sarah</p>
+                  <p className="text-xs text-slate-500">
+                    ElevenLabs natural voice
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-3">
+                <Sparkles className="h-4 w-4 shrink-0 text-vit-600" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">
+                    English · हिंदी · मराठी
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Detected automatically from your question
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-4 border-t border-slate-100 pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              History
+            </p>
+            <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 px-3.5 py-3">
+              <History className="h-4 w-4 shrink-0 text-slate-500" />
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-slate-800">
+                  {conversations.length} saved{' '}
+                  {conversations.length === 1 ? 'conversation' : 'conversations'}
+                </p>
+                <p className="text-xs text-slate-500">Stored on this device</p>
+              </div>
+            </div>
+            <button
+              onClick={handleClear}
+              disabled={conversations.length === 0}
+              className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                conversations.length === 0
+                  ? 'cursor-not-allowed bg-slate-100 text-slate-400'
+                  : confirmClear
+                    ? 'bg-red-600 text-white hover:bg-red-700'
+                    : 'bg-red-50 text-red-600 hover:bg-red-100'
+              }`}
+            >
+              <Trash2 className="h-4 w-4" />
+              {confirmClear ? 'Tap again to confirm' : 'Clear conversation history'}
+            </button>
+            {confirmClear && (
+              <button
+                onClick={() => setConfirmClear(false)}
+                className="mt-2 w-full text-center text-xs font-medium text-slate-500 underline"
+              >
+                Cancel
+              </button>
+            )}
+          </section>
+
+          <section className="mt-6 flex items-start gap-3 rounded-xl bg-vit-50 p-3.5">
+            <BrandMark className="h-8 w-8 shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-vit-900">
+                VIT Pune Voice Assistant
+              </p>
+              <p className="mt-0.5 flex items-center gap-1 text-[11px] text-vit-700/70">
+                <Info className="h-3 w-3" />
+                Answers come from the college knowledge base.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div className="border-t border-slate-200 p-4">
+          <button
+            onClick={onClose}
+            className="w-full rounded-xl bg-vit-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-vit-700"
+          >
+            Done
+          </button>
+        </div>
+      </motion.aside>
+    </div>
+  );
+}

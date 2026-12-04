@@ -3,14 +3,11 @@
 // ============================================================================
 
 import { io } from 'socket.io-client';
+import { WS_BASE_URL } from '../config/env';
 
 // Socket.IO connects to the current origin by default (same domain on Netlify,
-// proxied to the backend by Vite during local development). Set VITE_WS_BASE_URL
-// only when the WebSocket server lives on a different origin.
-const WS_BASE_URL =
-  import.meta.env.VITE_WS_BASE_URL ||
-  import.meta.env.VITE_API_BASE_URL ||
-  undefined;
+// proxied to the backend by Vite during local development). The Android build
+// resolves WS_BASE_URL to the deployed server.
 
 /**
  * Create and connect to WebSocket server

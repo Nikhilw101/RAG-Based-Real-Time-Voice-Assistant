@@ -1,0 +1,25 @@
+{
+  "name": "VIT Pune Voice Assistant",
+  "short_name": "VIT Assistant",
+  "description": "Ask VIT Pune about departments, faculty, courses, hostels, placements and notices using your voice.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#04122b",
+  "theme_color": "#04122b",
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
