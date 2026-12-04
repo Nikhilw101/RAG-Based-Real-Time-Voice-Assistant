@@ -1,59 +1,148 @@
 /**
  * Web Search Service
- * Handles fallback to web search when local RAG data is insufficient.
- * 
- * NOTE: This is a placeholder implementation. 
- * To make it live, integrate with a real API like Google Custom Search, Bing Search, or Tavily.
+ * Fallback used when local RAG data is not confident enough.
+ *
+ * Priority:
+ *   1. Tavily, when WEB_SEARCH_API_KEY is configured.
+ *   2. Wikipedia search (no key required).
+ *   3. DuckDuckGo Instant Answer (no key required).
+ *
+ * The previous version returned a simulated result, which could make the LLM
+ * answer from fabricated context. This version only ever returns real data, and
+ * returns an empty array when nothing is found.
  */
 
 const logger = require('../utils/logger');
-const axios = require('axios'); // Useful for future real implementation
+const axios = require('axios');
+
+const HTTP_TIMEOUT = 8000;
+
+function stripHtml(value) {
+  return String(value || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+}
 
 class WebSearchService {
-    constructor() {
-        this.apiKey = process.env.WEB_SEARCH_API_KEY;
-        this.isEnabled = !!this.apiKey;
+  constructor() {
+    this.apiKey = process.env.WEB_SEARCH_API_KEY;
+    this.isEnabled = !!this.apiKey;
+  }
+
+  /**
+   * Perform a web search.
+   * @param {string} query
+   * @returns {Promise<Array<{title: string, content: string, url: string}>>}
+   */
+  async search(query) {
+    logger.info(`🌐 Web search fallback for: "${query}"`);
+
+    if (this.isEnabled) {
+      try {
+        const results = await this.tavily(query);
+        if (results.length > 0) return results.slice(0, 3);
+      } catch (error) {
+        logger.error(`Tavily search failed: ${error.message}`);
+      }
     }
 
-    /**
-     * Perform a web search
-     * @param {string} query - The search query
-     * @returns {Promise<Array>} - Array of search results { title, content, url }
-     */
-    async search(query) {
-        logger.info(`🌐 Initiating Web Search for: "${query}"`);
-
-        if (!this.isEnabled) {
-            logger.warn('⚠️ Web Search API Key not found. Returning mock results.');
-            return this.getMockResults(query);
-        }
-
-        try {
-            // TODO: Implement real API call here
-            // Example for Tavily:
-            // const response = await axios.post('https://api.tavily.com/search', { query, api_key: this.apiKey });
-            // return response.data.results.map(r => ({ title: r.title, content: r.content, url: r.url }));
-
-            return this.getMockResults(query);
-        } catch (error) {
-            logger.error(`❌ Web Search failed: ${error.message}`);
-            return [];
-        }
+    try {
+      const results = await this.wikipedia(query);
+      if (results.length > 0) return results.slice(0, 3);
+    } catch (error) {
+      logger.warn(`Wikipedia search failed: ${error.message}`);
     }
 
-    /**
-     * Mock results for demonstration/testing
-     */
-    getMockResults(query) {
-        return [
-            {
-                title: `Web Result for ${query}`,
-                content: `This is a simulated web search result for "${query}". In a production environment, this would contain real-time data fetched from the internet, such as latest news, weather, or specific details not present in the static database.`,
-                url: "https://google.com/search?q=" + encodeURIComponent(query),
-                source: "Web Search (Simulation)"
-            }
-        ];
+    try {
+      return (await this.duckduckgo(query)).slice(0, 3);
+    } catch (error) {
+      logger.warn(`DuckDuckGo search failed: ${error.message}`);
+      return [];
     }
+  }
+
+  async tavily(query) {
+    const response = await axios.post(
+      'https://api.tavily.com/search',
+      {
+        api_key: this.apiKey,
+        query,
+        search_depth: 'basic',
+        include_answer: false,
+        max_results: 3,
+      },
+      { timeout: HTTP_TIMEOUT }
+    );
+
+    return (response.data?.results || []).map((r) => ({
+      title: r.title || query,
+      content: r.content || '',
+      url: r.url || '',
+    }));
+  }
+
+  async wikipedia(query) {
+    const response = await axios.get('https://en.wikipedia.org/w/api.php', {
+      params: {
+        action: 'query',
+        list: 'search',
+        srsearch: query,
+        format: 'json',
+        srlimit: 3,
+        origin: '*',
+      },
+      timeout: HTTP_TIMEOUT,
+      headers: { 'User-Agent': 'VIT-Pune-Voice-Assistant/1.0' },
+    });
+
+    const items = response.data?.query?.search || [];
+    return items
+      .filter((item) => item.snippet)
+      .map((item) => ({
+        title: item.title,
+        content: stripHtml(item.snippet),
+        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(
+          item.title.replace(/\s+/g, '_')
+        )}`,
+      }));
+  }
+
+  async duckduckgo(query) {
+    const response = await axios.get('https://api.duckduckgo.com/', {
+      params: {
+        q: query,
+        format: 'json',
+        no_html: 1,
+        skip_disambig: 1,
+      },
+      timeout: HTTP_TIMEOUT,
+      headers: { 'User-Agent': 'VIT-Pune-Voice-Assistant/1.0' },
+    });
+
+    const data = response.data || {};
+    const results = [];
+
+    if (data.AbstractText) {
+      results.push({
+        title: data.Heading || query,
+        content: data.AbstractText,
+        url:
+          data.AbstractURL ||
+          `https://duckduckgo.com/?q=${encodeURIComponent(query)}`,
+      });
+    }
+
+    for (const topic of data.RelatedTopics || []) {
+      if (results.length >= 3) break;
+      if (topic.Text && topic.FirstURL) {
+        results.push({
+          title: topic.Text.slice(0, 80),
+          content: topic.Text,
+          url: topic.FirstURL,
+        });
+      }
+    }
+
+    return results;
+  }
 }
 
 module.exports = new WebSearchService();

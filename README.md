@@ -101,16 +101,31 @@ wrapper, calls the deployed API) is documented in [`ANDROID_APK.md`](ANDROID_APK
 
 ### 3. Prepare Dataset & Database
 
-1. **MongoDB**: Ensure MongoDB is running locally (or use a MongoDB Atlas URI) and update `MONGODB_URI` in `.env`
-2. **Seed sample data** (optional, for a fresh database):
+1. **MongoDB**: Ensure MongoDB is running locally (or use a MongoDB Atlas URI) and update `MONGODB_URI` in `.env`.
+
+2. **Curated VIT Pune knowledge (recommended)**: `data/vitPuneKnowledge.json`
+   holds the source-backed facts the assistant answers from — about, history,
+   admissions, intake, fees, placements, hostels, library, canteen, rankings,
+   accreditations, research, student life, alumni and contacts, each with a
+   `source` URL from <https://www.vit.edu>. Embed and index it with:
    ```bash
-   node scripts/populateVITPuneData.js
+   npm run index:vit
    ```
-3. **Build embeddings**: Generate embeddings for departments, faculty, courses, hostels, notices, and FAQs:
+
+3. **Remove legacy sample vectors** (once, for databases seeded before the
+   curated knowledge base). The original demo seed used placeholder faculty,
+   hostel and fee data that contradicted the official figures:
+   ```bash
+   node scripts/purgeStaleRAGData.js
+   ```
+
+4. **Admin data** (optional): if you maintain departments, faculty, courses,
+   hostels, notices or FAQs in the admin panel, index them with:
    ```bash
    node scripts/indexAdminDataToRAG.js
    ```
-4. **Verify**: The indexing script prints the number of vectors stored in MongoDB.
+
+5. **Verify**: The indexing scripts print the number of vectors stored in MongoDB. The running server loads them from MongoDB on startup.
 
 ### 4. Start Server
 
